@@ -1,0 +1,23 @@
+<!-- partial:header -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="site-header-in">
+    <a href="/" class="site-brand" aria-label="VetGPT home">
+      <img src="/logo-nav.png" alt="" width="30" height="30">
+      <span class="site-wordmark">Vet<span class="g">GPT</span><sup>&trade;</sup></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/reptile-health-tracker/">Reptiles</a></li>
+        <li><a href="/exotic-pet-care/">Exotics</a></li>
+        <li><a href="/aquarium-fish-health/">Aquarium</a></li>
+        <li><a href="/keepers/">Keepers</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <a href="/download/" class="site-cta">Get the app</a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+<script>(function(){var h=document.getElementById('site-header');if(!h)return;var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'/');if(p.charAt(p.length-1)!=='/'){p+='/';}var links=h.querySelectorAll('.site-nav a[href]');for(var i=0;i<links.length;i++){var a=links[i],u=a.getAttribute('href');if(u.indexOf('#')>-1){continue;}if(u.charAt(u.length-1)!=='/'){u+='/';}if(p===u||(u!=='/'&&p.indexOf(u)===0)){a.setAttribute('aria-current','page');}}var b=h.querySelector('.site-menu-btn');if(!b){return;}b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}});})();</script>
+<!-- /partial:header -->

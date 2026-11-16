@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18007593933"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18007593933');
+    gtag('config', 'G-LQK6G7TGL3');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Reptile, Bird and Exotic Pet Health Record for Keepers | VetGPT</title>
+  <meta name="description" content="Built for the animals most apps forget. Temps, weights, feeds and sheds per animal, an AI pet health assistant that asks about your husbandry before it guesses, and a dated sheet to hand your exotic vet. Free on iOS and Android.">
+  <link rel="canonical" href="https://vetgpt.app/keepers/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#121212">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VetGPT">
+  <meta property="og:url" content="https://vetgpt.app/keepers/">
+  <meta property="og:title" content="Every animal in the house. One file. | VetGPT for keepers">
+  <meta property="og:description" content="Reptiles, birds, fish and whole collections. Temps, weights, feeds and sheds per animal, and an AI pet health assistant that asks about your husbandry before it guesses.">
+  <meta property="og:image" content="https://vetgpt.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Every animal in the house. One file. | VetGPT for keepers">
+  <meta name="twitter:description" content="Reptiles, birds, fish and whole collections. One dated record per animal, built for the animals most apps forget.">
+  <meta name="twitter:image" content="https://vetgpt.app/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://vetgpt.app/keepers/",
+    "url": "https://vetgpt.app/keepers/",
+    "name": "Reptile, Bird and Exotic Pet Health Record for Keepers",
+    "description": "Built for the animals most apps forget. Temps, weights, feeds and sheds per animal, an AI pet health assistant that asks about your husbandry before it guesses, and a dated sheet to hand your exotic vet.",
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "VetGPT", "url": "https://vetgpt.app/" },
+    "about": { "@type": "MobileApplication", "name": "VetGPT", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication" },
+    "primaryImageOfPage": { "@type": "ImageObject", "url": "https://vetgpt.app/og-image.png" },
+    "publisher": { "@type": "Organization", "name": "VetGPT", "url": "https://vetgpt.app/", "logo": { "@type": "ImageObject", "url": "https://vetgpt.app/logo-nav.png" } }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Shared chrome faces (header and footer match the homepage): Manrope body, JetBrains Mono data, Fraunces wordmark (subset to the letters of the wordmark). Page signage face: Unbounded, one weight. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&text=VetGPT&display=swap">
+  <link rel="preload" as="image" href="/images/keepers/hero-1920.webp" media="(min-width:701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/keepers/hero-960.webp" media="(max-width:700px)" fetchpriority="high">
+  <script>document.documentElement.className+=" js";</script>
+
+  <style>
+  /* ------------------------------------------------------------------
+     /keepers/ : the keeper and expo landing. Built from concept B hybrid
+     (docs/strategy-2026-11/web-concepts/bg-variants/b-hybrid) with the
+     54 and 61 fix lists applied. Dark only, by design: the hero photo,
+     the paper sheet and the phone screens are composed against a dark
+     ground, so the body stays dark under a light OS preference.
+     Shared chrome (header, footer) uses the D-hybrid tokens and faces so
+     it matches the homepage; the page body keeps Unbounded as signage.
+     Background: a slow-breathing ambient mesh tinted by the animal on
+     screen (no grain, no ghost photo) and three full-bleed photo bands.
+     Screens that are proposed designs carry a visible "Proposed" tag.
+     ------------------------------------------------------------------ */
+  :root{
+    color-scheme:dark;
+    /* shared chrome tokens (match the homepage) */
+    --bg:#121212;--bg2:#1a1a1a;--fg:#ffffff;--fg2:#c6bfb7;--muted:#727272;--line:rgba(255,255,255,.08);
+    --green:#1DB954;--green2:#1ed760;--on-green:#06240f;--amber:#f5b942;
+    --display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+    --ease:cubic-bezier(.2,.7,.2,1);
+    /* page tokens */
+    --amb:#221811;--mid:#5f3f26;--hi:#d39869;
+    --surface:#1f1c18;--surface2:#2b2722;--sline:rgba(255,255,255,.07);
+    --grey:#B3B3B3;--grey2:#8a8a8a;
+    --paper:#f4efe4;--paper2:#e9e2d3;--ink:#17201b;--ink2:#4b554f;
+    --sign:"Unbounded",system-ui,sans-serif;
+    /* app tokens, fixed inside the phone */
+    --app-bg:#101312;--app-surface:#181c1a;--app-surface2:#222724;--app-line:#262b28;--app-text:#fff;--app-text2:#b3b3b3;
+  }
+  @property --amb{syntax:'<color>';inherits:true;initial-value:#221811}
+  @property --mid{syntax:'<color>';inherits:true;initial-value:#5f3f26}
+  @property --hi{syntax:'<color>';inherits:true;initial-value:#d39869}
+  :root{transition:--amb 1.4s ease,--mid 1.4s ease,--hi 1.4s ease}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#121212;background:var(--amb);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--green2);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ambient mesh behind everything (fixed, no grain) */
+  .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--amb);pointer-events:none}
+  .mesh{position:absolute;inset:0}
+  .mesh i{position:absolute;border-radius:50%;display:block;will-change:transform}
+  .mesh .b1{width:95vmax;height:95vmax;left:-28vmax;top:-32vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--mid) 62%,transparent),transparent);animation:breathe1 26s ease-in-out infinite alternate}
+  .mesh .b2{width:72vmax;height:72vmax;right:-30vmax;top:6vh;background:radial-gradient(closest-side,color-mix(in srgb,var(--hi) 9%,transparent),transparent);animation:breathe2 34s ease-in-out infinite alternate}
+  .mesh .b3{width:84vmax;height:84vmax;left:8vw;bottom:-48vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--mid) 48%,transparent),transparent);animation:breathe3 30s ease-in-out infinite alternate}
+  .mesh .b4{width:60vmax;height:60vmax;right:2vw;bottom:-12vmax;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:breathe2 40s ease-in-out infinite alternate-reverse}
+  @keyframes breathe1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.12)}}
+  @keyframes breathe2{from{transform:translate3d(0,0,0) scale(1.08)}to{transform:translate3d(-5vw,6vh,0) scale(.94)}}
+  @keyframes breathe3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-4vw,-5vh,0) scale(1.1)}}
+
+  /* ---------------- shared chrome: header (markup = facelift/partials/header.html) ---------------- */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:60;height:64px;background:linear-gradient(180deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.55) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .site-header-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gr) 0 var(--gl);max-width:1440px;margin:0 auto}
+  .site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em;color:var(--fg);flex:none}
+  .site-brand img{width:30px;height:30px;border-radius:8px}
+  .site-wordmark .g{color:var(--green)}
+  .site-wordmark sup{font-family:var(--body);font-size:.45em;vertical-align:super;color:var(--green);font-weight:600;margin-left:-2px}
+  .site-nav ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+  .site-nav a{font-size:15px;font-weight:600;color:var(--fg2);text-decoration:none;transition:color .2s}
+  .site-nav a:hover{color:var(--fg)}
+  .site-nav a[aria-current="page"]{color:var(--green2)}
+  .site-cta{font-size:15px;font-weight:600;text-decoration:none;color:var(--on-green);background:var(--green);padding:0 18px;border-radius:999px;height:40px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s,transform .2s;margin-left:auto}
+  .site-cta:hover{background:var(--green2);transform:translateY(-1px)}
+  .site-menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--fg);border-radius:10px;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:none}
+  .site-menu-btn span,.site-menu-btn span::before,.site-menu-btn span::after{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+  .site-menu-btn span{position:relative}
+  .site-menu-btn span::before,.site-menu-btn span::after{content:"";position:absolute;left:0}
+  .site-menu-btn span::before{top:-7px}.site-menu-btn span::after{top:7px}
+  .site-header.open .site-menu-btn span{background:transparent}
+  .site-header.open .site-menu-btn span::before{transform:translateY(7px) rotate(45deg)}
+  .site-header.open .site-menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:899px){
+    .site-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#141414;border-bottom:1px solid var(--line);padding:8px 0 12px}
+    .site-header.open .site-nav{display:block}
+    .site-nav ul{flex-direction:column;align-items:stretch;gap:0}
+    .site-nav a{display:block;padding:14px var(--gl);font-size:17px}
+    .site-menu-btn{display:inline-flex}
+    .site-cta{font-size:14px;padding:0 14px;height:38px}
+  }
+
+  /* ---------------- type scale (page body) ---------------- */
+  h1,h2{font-family:var(--sign);font-weight:700;letter-spacing:-.02em;line-height:1;margin:0;text-wrap:balance}
+  h1{font-size:clamp(32px,5.6vw,78px)}
+  h2{font-size:clamp(25px,3.4vw,50px)}
+  .eyebrow{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--green2)}
+  .sub{color:var(--grey);font-size:clamp(17px,1.4vw,21px);max-width:52ch;margin:18px 0 0;text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:600;font-size:17px;letter-spacing:.01em;text-decoration:none;background:var(--green);color:var(--on-green);padding:15px 24px;border-radius:999px;min-height:48px;transition:transform .2s,background .2s}
+  .btn:hover{background:var(--green2);transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .pill{position:fixed;right:var(--gr);bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;font-size:15px;padding:12px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4);transition:opacity .3s,transform .3s,background .2s}
+  .js .pill{opacity:0;transform:translateY(12px);pointer-events:none}
+  .js .pill.show{opacity:1;transform:none;pointer-events:auto}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#121212;background:#d9d9d9;padding:6px 10px;border-radius:999px;line-height:1;white-space:nowrap}
+  .phonewrap{display:grid;justify-items:center;gap:14px;align-content:center}
+  .card .tag{position:absolute;top:-13px;right:18px}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end;isolation:isolate;overflow:hidden;background:#0a0a0a;color:#fff;padding-top:64px}
+  .hero picture,.hero>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.06) 28%,rgba(0,0,0,.34) 52%,rgba(10,10,10,.92) 100%),linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,0) 64%)}
+  .hero .wrap{position:relative;width:100%;padding-block:0 clamp(36px,6vh,80px)}
+  .hero .wrap::before{content:"";position:absolute;left:-30vw;right:22%;top:-34%;bottom:-12%;z-index:-1;background:radial-gradient(ellipse at 42% 52%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.2) 62%,rgba(0,0,0,0) 78%);pointer-events:none}
+  .hero h1 span{display:block}
+  .hero h1 .l2{color:var(--green2)}
+  .hero .sub{color:rgba(255,255,255,.86);max-width:46ch}
+  .hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero .fine{font-size:15px;color:rgba(255,255,255,.7)}
+  .hero .alt{margin:18px 0 0;font-size:15px;color:rgba(255,255,255,.78)}
+  .hero .alt a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+  .hero .alt a:hover{text-decoration-color:var(--green2)}
+  .hero .scrollhint{position:absolute;right:var(--gr);bottom:28px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.7);writing-mode:vertical-rl;display:flex;gap:10px;align-items:center}
+  .hero .scrollhint::after{content:"";width:1px;height:44px;background:rgba(255,255,255,.5)}
+  @media (max-width:720px){.hero .scrollhint{display:none}.hero{min-height:min(100svh,820px)}}
+
+  /* ---------------- section chrome ---------------- */
+  section.band{position:relative}
+  .stage{position:sticky;top:0;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+  .pinwrap{position:relative}
+
+  /* ---------------- photo bands ---------------- */
+  .pband{position:relative;min-height:min(64svh,700px);display:grid;align-items:end;isolation:isolate;overflow:hidden;background:var(--pb)}
+  .pband picture,.pband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2;background-size:cover;background-position:center}
+  .pband::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 74% 64% at 12% 100%,color-mix(in srgb,var(--pb) 92%,transparent) 0%,color-mix(in srgb,var(--pb) 72%,transparent) 40%,color-mix(in srgb,var(--pb) 30%,transparent) 62%,transparent 80%),linear-gradient(180deg,transparent 46%,color-mix(in srgb,var(--pb) 50%,transparent) 70%,color-mix(in srgb,var(--pb) 95%,transparent) 100%)}
+  .pband .wrap{width:100%;padding-block:clamp(100px,20vh,180px) clamp(32px,5vh,64px);display:grid;justify-items:start;gap:18px}
+  .pband .pb-who{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0;background:rgba(0,0,0,.48);padding:7px 12px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+  .pband .pb-line{font-family:var(--sign);font-weight:700;font-size:clamp(22px,2.9vw,42px);line-height:1.08;letter-spacing:-.02em;max-width:20ch;margin:-4px 0 0;color:#fff;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .pband .pb-line b{color:var(--green2);font-weight:700}
+  .pband.right .wrap{justify-items:end;text-align:right}
+  .pband.right::after{background:radial-gradient(ellipse 74% 64% at 88% 100%,color-mix(in srgb,var(--pb) 92%,transparent) 0%,color-mix(in srgb,var(--pb) 72%,transparent) 40%,color-mix(in srgb,var(--pb) 30%,transparent) 62%,transparent 80%),linear-gradient(180deg,transparent 46%,color-mix(in srgb,var(--pb) 50%,transparent) 70%,color-mix(in srgb,var(--pb) 95%,transparent) 100%)}
+  @media (max-width:700px){.pband{min-height:min(72svh,760px)}.pband img{object-position:50% 20%}.pband .pb-line{max-width:16ch}.pband.right .wrap{justify-items:start;text-align:left}}
+
+  /* ---------------- parade ---------------- */
+  .parade .pinwrap{height:auto}
+  .parade .stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(16px,3vh,32px);padding-block:20px;height:100svh}
+  .parade h2{font-size:clamp(24px,3vw,44px)}
+  .parade .head .sub{margin-top:10px;font-size:17px;max-width:60ch}
+  .parade .head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .parade .head>div{flex:1 1 560px;min-width:0}
+  .parade .head .count{flex:0 0 auto;padding-bottom:6px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey2)}
+  .parade .count .swipe{display:none}
+  .track{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,2.4vw,40px);will-change:transform;padding-left:var(--gl);padding-right:var(--gr)}
+  .animal{flex:0 0 auto;width:clamp(220px,min(28vw,calc(100svh - 380px)),330px);position:relative}
+  .animal figure{margin:0;position:relative}
+  .animal .ph{position:relative}
+  .animal .portrait{aspect-ratio:1;width:100%;height:auto;border-radius:28px;object-fit:cover;background:var(--surface2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .animal .portrait.pos-top{object-position:50% 25%}
+  .animal figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px}
+  .animal .name{font-family:var(--sign);font-weight:700;font-size:clamp(19px,2vw,26px);letter-spacing:-.01em;transform:translateY(10px);opacity:.55;transition:transform .6s var(--ease),opacity .6s}
+  .animal .species{font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--grey2);white-space:nowrap}
+  .chip{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.02em;color:#fff;background:rgba(14,16,15,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--green2);padding:9px 13px 9px 11px;border-radius:999px;transform:translate(26px,18px) scale(.6);opacity:0;transform-origin:left bottom;transition:transform .55s var(--ease),opacity .35s;font-variant-numeric:tabular-nums}
+  .chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 4px rgba(30,215,96,.25)}
+  .chip.neutral{border-color:rgba(255,255,255,.45)}.chip.neutral::before{background:var(--grey);box-shadow:0 0 0 4px rgba(179,179,179,.2)}
+  .animal.in .chip{transform:none;opacity:1}
+  .animal.in .name{transform:none;opacity:1}
+  @media (max-width:899px){
+    .parade .stage{position:static;min-height:0;height:auto;overflow:visible;padding-block:56px 40px}
+    .parade .pinwrap{height:auto!important}
+    .parade .count .swipe{display:inline}
+    .track{overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 var(--gr) 10px var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch;will-change:auto}
+    .track::-webkit-scrollbar{display:none}
+    .animal{width:min(78vw,360px);scroll-snap-align:center}
+  }
+
+  /* ---------------- record converge ---------------- */
+  .record .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:80px 40px}
+  .card{background:var(--surface);border:1px solid var(--sline);border-radius:22px;padding:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7),0 30px 90px -30px color-mix(in srgb,var(--mid) 60%,transparent);position:relative;max-width:620px;justify-self:end;width:100%}
+  .card .hdr{display:flex;align-items:center;gap:14px}
+  .card .hdr img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--green2)}
+  .card .hdr .t{font-family:var(--sign);font-weight:700;font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .card .hdr .t svg{width:16px;height:16px;opacity:.7}
+  .card .hdr .s{color:var(--grey);font-size:15px;margin-top:2px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .card .others{margin-left:auto;display:flex;align-items:center}
+  .card .others img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);margin-left:-9px}
+  .card .others span{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;color:var(--grey);margin-left:6px}
+  .card .first{font-size:18px;margin:20px 0 4px;color:var(--fg)}
+  .card .first b{font-weight:600;color:var(--green2)}
+  .card .lbl{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey2);margin:18px 0 8px}
+  .rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--surface2);border-radius:14px;padding:10px 12px;min-height:54px;will-change:transform}
+  .row img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  .row .w{font-size:16px;line-height:1.3}
+  .row .w b{font-weight:600}
+  .row .src{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey2);white-space:nowrap;display:flex;align-items:center;gap:6px}
+  .row .src i{width:8px;height:8px;border-radius:50%;background:var(--green2);display:inline-block}
+  .row .src i.neutral{background:var(--grey)}
+  .card .tl{margin-top:18px;border-top:1px solid var(--sline);padding-top:12px;font-size:14px;color:var(--grey);display:grid;gap:4px}
+  .card .tl span b{color:var(--fg);font-weight:600}
+  .record .copy .tabs{margin-top:30px}
+  .record .copy .tabs img{border-radius:14px;border:1px solid var(--sline);background:var(--surface)}
+  .record .copy .tabs p{font-size:14px;color:var(--grey2);margin:10px 0 0}
+  .copy .pts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;color:var(--grey);font-size:17px}
+  .copy .pts li{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start}
+  .copy .pts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green2);margin-top:9px}
+  @media (max-width:899px){
+    /* no pin on phones: the copy plus the card is taller than one viewport, so the rows converge on a plain trigger instead */
+    .record .stage{position:static;min-height:0;overflow:visible;grid-template-columns:1fr;gap:32px;align-items:start;padding-block:88px 48px}
+    .record .pinwrap{height:auto!important}
+    .record{overflow:hidden}
+    .card{justify-self:stretch;max-width:none}
+  }
+  @media (max-width:480px){
+    .card .hdr{flex-wrap:wrap}
+    .card .hdr > div:not(.others){flex:1 1 60%;min-width:0}
+    .card .others{margin-left:0;flex-basis:100%;justify-content:flex-start;padding-left:70px}
+    .card .others img:first-child{margin-left:0}
+  }
+
+  /* ---------------- phone ---------------- */
+  .phone{container-type:inline-size;width:min(340px,86vw,calc((100svh - 90px) * .462));aspect-ratio:390/844;background:#000;border-radius:52px;padding:10px;box-shadow:0 0 0 1px #2a2a2a,0 50px 90px -40px rgba(0,0,0,.9);margin:0 auto}
+  .screen{width:100%;height:100%;border-radius:43px;background:var(--app-bg);color:var(--app-text);overflow:hidden;position:relative;font-size:4.1cqw;line-height:1.3;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column}
+  .island{position:absolute;top:2.6%;left:50%;transform:translateX(-50%);width:31%;height:4.2%;background:#000;border-radius:999px;z-index:3}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:3.6em 1.6em 0;font-weight:600;font-size:.95em}
+  .status .ic{width:3.6em;height:.8em;border-radius:.2em;background:linear-gradient(90deg,#fff 70%,transparent 70%);opacity:.9}
+  .sbody{padding:.8em 1em 0;display:grid;gap:.7em;align-content:start;flex:1;min-height:0}
+  .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:.6em;padding:.2em .2em}
+  .topbar .t{font-weight:700;font-size:1.3em;letter-spacing:-.01em}
+  .topbar .s{color:var(--app-text2);font-size:.95em;margin-top:.15em}
+  .acard{background:var(--app-surface);border:1px solid var(--app-line);border-radius:1.1em;padding:.4em .9em}
+  .acard h4{margin:.5em 0 .2em;font-size:.95em;font-weight:600;color:var(--app-text2);letter-spacing:.02em}
+  .achip{display:inline-flex;align-items:center;justify-content:center;min-height:2.3em;padding:0 .9em;border-radius:999px;border:1.5px solid var(--green2);color:var(--green2);font-weight:600;font-size:.95em;white-space:nowrap}
+  .aswap{position:relative;display:inline-grid}
+  .aswap > *{grid-area:1/1;transition:opacity .3s}
+  .aswap .b{opacity:0}
+  .tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:.9em .6em 1.6em;border-top:1px solid var(--app-line);font-size:.75em;color:var(--app-text2);font-weight:600}
+  .tabbar span{display:grid;justify-items:center;gap:.3em}
+  .tabbar i{width:1.8em;height:1.8em;border-radius:.5em;background:var(--app-surface2);display:block}
+  .tabbar .on{color:var(--green2)}.tabbar .on i{background:var(--green)}
+  .homeind{position:absolute;bottom:1.2%;left:50%;transform:translateX(-50%);width:36%;height:.55%;border-radius:999px;background:#555}
+
+  /* ---------------- collection rack: one viewport, the pass plays once in view ---------------- */
+  .rack-sec .stage{position:relative;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-block:clamp(72px,10vh,110px) clamp(48px,7vh,80px)}
+  .rack{display:grid;grid-template-columns:auto 1fr auto auto;gap:.5em .7em;align-items:center;padding:.5em 0 .3em}
+  .rack .id{color:var(--app-text2);font-size:.9em;font-variant-numeric:tabular-nums;width:2em}
+  .rack .nm b{font-weight:700;font-size:1.05em;display:block;line-height:1.15}
+  .rack .nm small{display:block;color:var(--app-text2);font-size:.85em}
+  .tick{width:2.6em;height:2.6em;border-radius:50%;border:1.5px solid var(--app-line);display:grid;place-items:center;transition:background .3s,border-color .3s}
+  .tick::after{content:"";width:.9em;height:.5em;border-left:.17em solid transparent;border-bottom:.17em solid transparent;transform:rotate(-45deg) translate(.05em,-.1em);transition:border-color .3s}
+  .wt{min-width:4.2em;text-align:center;border:1.5px dashed var(--app-line);border-radius:.6em;padding:.45em .5em;font-variant-numeric:tabular-nums;font-size:.95em;color:var(--app-text)}
+  .acard.amber{border-color:rgba(245,185,66,.45);background:rgba(245,185,66,.08);padding:.3em .9em .8em;transition:opacity .4s,transform .4s;opacity:0;transform:translateY(.6em)}
+  .acard.amber h4{color:var(--amber)}
+  .acard.amber p{margin:0;font-size:.92em;line-height:1.4;color:var(--app-text)}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:.5em;padding:.2em 0 .7em}
+  .kv > div{background:var(--app-surface2);border-radius:.7em;padding:.5em .7em}
+  .kv .k{font-size:.78em;color:var(--app-text2)}
+  .kv .v{font-weight:600;font-size:.98em;margin-top:.1em}
+  .rack-sec [data-step="1"] #k1,.rack-sec [data-step="2"] #k1,.rack-sec [data-step="3"] #k1,.rack-sec [data-step="4"] #k1,.rack-sec [data-step="5"] #k1,
+  .rack-sec [data-step="2"] #k2,.rack-sec [data-step="3"] #k2,.rack-sec [data-step="4"] #k2,.rack-sec [data-step="5"] #k2,
+  .rack-sec [data-step="4"] #k4,.rack-sec [data-step="5"] #k4,
+  .rack-sec [data-step="5"] #k5{background:var(--green);border-color:var(--green)}
+  .rack-sec [data-step="1"] #k1::after,.rack-sec [data-step="2"] #k1::after,.rack-sec [data-step="3"] #k1::after,.rack-sec [data-step="4"] #k1::after,.rack-sec [data-step="5"] #k1::after,
+  .rack-sec [data-step="2"] #k2::after,.rack-sec [data-step="3"] #k2::after,.rack-sec [data-step="4"] #k2::after,.rack-sec [data-step="5"] #k2::after,
+  .rack-sec [data-step="4"] #k4::after,.rack-sec [data-step="5"] #k4::after,
+  .rack-sec [data-step="5"] #k5::after{border-color:#06240f}
+  .rack-sec [data-step="3"] #k3,.rack-sec [data-step="4"] #k3,.rack-sec [data-step="5"] #k3{background:#3a3a3a;border-color:#8a8a8a}
+  .rack-sec [data-step="3"] #k3::after,.rack-sec [data-step="4"] #k3::after,.rack-sec [data-step="5"] #k3::after{border:0;width:auto;height:auto;transform:none;content:"\00d7";color:#fff;font-weight:700;font-size:1.3em;line-height:1}
+  .rack-sec [data-step="3"] #k3n,.rack-sec [data-step="4"] #k3n,.rack-sec [data-step="5"] #k3n{color:var(--app-text)}
+  .rack-sec [data-step="3"] #k3w,.rack-sec [data-step="4"] #k3w,.rack-sec [data-step="5"] #k3w{border-style:solid;border-color:#8a8a8a}
+  .rack-sec [data-step="4"] .acard.amber,.rack-sec [data-step="5"] .acard.amber{opacity:1;transform:none}
+  .rack-sec .aswap .b{opacity:0}
+  .rack-sec [data-step="1"] #cnt .a,.rack-sec [data-step="2"] #cnt .a,.rack-sec [data-step="3"] #cnt .a,.rack-sec [data-step="4"] #cnt .a,.rack-sec [data-step="5"] #cnt .a{opacity:0}
+  .rack-sec [data-step="1"] #cnt .b1,.rack-sec [data-step="2"] #cnt .b2,.rack-sec [data-step="3"] #cnt .b3,.rack-sec [data-step="4"] #cnt .b4,.rack-sec [data-step="5"] #cnt .b5{opacity:1}
+  @media (max-width:899px){
+    .rack-sec .stage{grid-template-columns:1fr;gap:28px;padding-block:64px 40px;align-items:start}
+    .rack-sec .copy{order:-1}
+  }
+
+  /* ---------------- husbandry tiles ---------------- */
+  .uvb{padding-block:clamp(64px,9vh,104px)}
+  .tiles{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .tile{background:var(--surface);border:1px solid var(--sline);border-radius:22px;padding:22px 22px 20px;min-height:210px;display:grid;align-content:space-between;gap:16px;position:relative;overflow:hidden}
+  .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green2);transform:scaleY(0);transform-origin:top;transition:transform .7s var(--ease)}
+  .tile.watch::before{background:var(--grey)}
+  .tile .k{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey2)}
+  .tile .v{font-family:var(--sign);font-weight:700;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .tile .v small{display:block;font-family:var(--body);font-weight:400;font-size:16px;letter-spacing:0;color:var(--grey);margin-top:8px}
+  .tile .q{font-size:16px;color:var(--grey);line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .6s .2s,transform .6s .2s}
+  .tiles.in .tile::before{transform:none}
+  .tiles.in .tile .q{opacity:1;transform:none}
+  .uvb .after{margin-top:26px;font-size:17px;color:var(--grey);max-width:62ch}
+  @media (max-width:899px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:460px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+
+  /* ---------------- vet sheet ---------------- */
+  .vet{padding-block:clamp(64px,9vh,104px);overflow:hidden}
+  .vet .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+  .sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(22px,3vw,40px);box-shadow:0 60px 100px -50px rgba(0,0,0,.9),0 2px 0 var(--paper2);font-size:15px;line-height:1.45;transform-origin:50% 100%;max-width:640px;justify-self:end;width:100%;will-change:transform}
+  .sheet .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap}
+  .sheet .top h3{margin:0;font-family:var(--sign);font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .sheet .top span{font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--ink2)}
+  .sheet h4{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+  .sheet h4::after{content:"";flex:1;height:1px;background:rgba(23,32,27,.18)}
+  .sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .sheet td{padding:4px 0;vertical-align:top;border-bottom:1px dotted rgba(23,32,27,.2);color:var(--ink);font-size:15px;font-family:var(--body)}
+  .sheet td:first-child{width:38%;color:var(--ink2)}
+  .sheet td:last-child{text-align:right;white-space:nowrap;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:var(--ink2);width:20%}
+  .sheet .box{border:1.5px solid var(--ink);padding:12px 14px;margin-top:18px;border-radius:4px}
+  .sheet .box b{display:block;font-family:var(--mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+  .sheet .box p{margin:0}
+  .sheet .foot{margin-top:18px;padding-top:10px;border-top:1px solid rgba(23,32,27,.3);font-size:13px;color:var(--ink2);display:grid;gap:4px}
+  @media (max-width:899px){.vet .grid{grid-template-columns:minmax(0,1fr)}.sheet{justify-self:stretch;max-width:none;min-width:0}}
+  @media (max-width:480px){.sheet td:last-child{white-space:normal;width:24%}.sheet .top span{white-space:normal}}
+
+  /* ---------------- close ---------------- */
+  .close{padding-block:clamp(64px,10vh,120px) clamp(56px,8vh,88px);text-align:center}
+  .close h2{max-width:22ch;margin-inline:auto}
+  .close .sub{margin-inline:auto;text-align:center}
+  .badges{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .store-badge{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:10px 20px 10px 14px;text-decoration:none;min-height:56px;text-align:left;transition:border-color .3s,box-shadow .3s,transform .2s}
+  .store-badge:hover{border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.1);transform:translateY(-2px)}
+  .store-badge-icon{flex-shrink:0;display:flex;align-items:center}
+  .store-badge-icon svg{width:28px;height:28px;fill:#fff}
+  .store-badge-text{display:flex;flex-direction:column;line-height:1}
+  .store-badge-label{font-size:.6rem;color:#ccc;letter-spacing:.02em;font-family:var(--body)}
+  .store-badge-store{font-size:1.15rem;color:#fff;font-family:var(--body);font-weight:600;margin-top:3px}
+  .honest{margin:40px auto 0;max-width:40ch;font-family:var(--sign);font-weight:700;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.01em;color:var(--fg)}
+  .honest2{margin:12px auto 0;max-width:52ch;font-size:16px;color:var(--grey)}
+  .close .legal{margin:36px auto 0;max-width:78ch;font-size:14px;line-height:1.55;color:var(--grey2)}
+
+  /* ---------------- shared chrome: footer (markup = facelift/partials/footer.html) ---------------- */
+  .site-footer{background:#121212;border-top:1px solid var(--line);padding:56px var(--gr) 40px var(--gl);color:var(--fg2);font-size:15px}
+  .site-footer-in{max-width:1240px;margin:0 auto}
+  .site-footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px 28px}
+  .site-footer-title{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .site-footer a{color:var(--fg2);text-decoration:none}
+  .site-footer a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+  .site-footer .site-brand{margin-bottom:14px}
+  .site-footer-brand p{max-width:34ch;margin:0;line-height:1.55}
+  .site-footer-guides{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+  .site-footer-guides ul{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .site-footer-legal{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;font-size:14px;color:var(--muted)}
+  .site-footer-honest{font-family:var(--body);font-weight:600;font-size:18px;color:var(--fg);margin:0 0 6px}
+  .site-footer-note{margin:0;max-width:60ch;line-height:1.55}
+  .site-footer-copy{margin:0}
+  @media (max-width:899px){.site-footer-grid{grid-template-columns:1fr 1fr}.site-footer-brand{grid-column:1 / -1}}
+  @media (max-width:480px){.site-footer-grid{grid-template-columns:1fr}}
+
+  /* ---------------- reduced motion: the end state is the layout ---------------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+    .stage{position:static;min-height:0}
+    .parade .stage{height:auto;overflow:visible;padding-block:56px 40px}
+    .parade .pinwrap{height:auto!important}
+    .animal .chip,.animal .name{transform:none;opacity:1}
+    .tiles .tile::before{transform:none}
+    .tiles .tile .q{opacity:1;transform:none}
+    .sheet{transform:none!important}
+    .row{transform:none!important;opacity:1!important}
+    .js .pill{opacity:1;transform:none;pointer-events:auto}
+  }
+  @media (prefers-reduced-motion: reduce) and (min-width:900px){
+    .track{flex-wrap:wrap;justify-content:center;transform:none!important;overflow:visible;scroll-snap-type:none}
+    .animal{width:clamp(260px,30vw,380px)}
+  }
+  </style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true">
+  <div class="mesh"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+</div>
+
+<!-- partial:header -->
+<header class="site-header" id="site-header" role="banner">
+  <div class="site-header-in">
+    <a href="/" class="site-brand" aria-label="VetGPT home">
+      <img src="/logo-nav.png" alt="" width="30" height="30">
+      <span class="site-wordmark">Vet<span class="g">GPT</span><sup>&trade;</sup></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/reptile-health-tracker/">Reptiles</a></li>
+        <li><a href="/exotic-pet-care/">Exotics</a></li>
+        <li><a href="/aquarium-fish-health/">Aquarium</a></li>
+        <li><a href="/keepers/">Keepers</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <a href="/download/" class="site-cta">Get the app</a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+<script>(function(){var h=document.getElementById('site-header');if(!h)return;var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'/');if(p.charAt(p.length-1)!=='/'){p+='/';}var links=h.querySelectorAll('.site-nav a[href]');for(var i=0;i<links.length;i++){var a=links[i],u=a.getAttribute('href');if(u.indexOf('#')>-1){continue;}if(u.charAt(u.length-1)!=='/'){u+='/';}if(p===u||(u!=='/'&&p.indexOf(u)===0)){a.setAttribute('aria-current','page');}}var b=h.querySelector('.site-menu-btn');if(!b){return;}b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}});})();</script>
+<!-- /partial:header -->
+
+<main id="main">
+
+<!-- 1. HERO: the lamp-lit room -->
+<section class="hero" id="top" data-amb="spike" aria-labelledby="hero-h">
+  <picture>
+    <source media="(max-width:700px)" srcset="/images/keepers/hero-960.webp">
+    <img src="/images/keepers/hero-1920.webp" width="1920" height="1072" alt="A living room at night: a golden retriever asleep on the rug, a grey cat on the arm of a leather chair, and a bearded dragon under its basking lamp in a terrarium on the side table" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <p class="eyebrow">AI pet health assistant . For keepers</p>
+    <h1 id="hero-h"><span>Every animal in the house.</span><span class="l2">One file.</span><span>One 2am answer.</span></h1>
+    <p class="sub">Dragons, snakes, birds, fish, and the dog and the cat. Both phones. Who gave the evening dose is a fact, not a text thread.</p>
+    <div class="cta">
+      <a class="btn" href="/download/">Ask about your animal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="fine">Free. No card, nothing to cancel.</span>
+    </div>
+    <p class="alt">Dogs and cats too: <a href="/">start at the front door</a></p>
+  </div>
+  <div class="scrollhint" aria-hidden="true">Scroll</div>
+</section>
+<a class="btn pill" id="pill" href="/download/">Get the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+<!-- 2. THE PARADE -->
+<section class="band parade" id="parade" aria-labelledby="parade-h" data-amb="spike">
+  <div class="pinwrap">
+    <div class="stage">
+      <div class="wrap head">
+        <div>
+          <p class="eyebrow">The house</p>
+          <h2 id="parade-h">Built for the animals most apps forget.</h2>
+          <p class="sub">The bearded dragon and the ball python and the parrot as much as the dog and the cat. Each one keeps the number that matters for it.</p>
+        </div>
+        <p class="count" aria-hidden="true">Six animals . one file<span class="swipe"> . swipe</span></p>
+      </div>
+      <ul class="track" id="track">
+        <li class="animal in" data-amb="spike"><figure>
+          <div class="ph"><img class="portrait" src="/images/keepers/spike.webp" width="512" height="512" alt="Spike, an illustrative bearded dragon, resting on a branch under warm terrarium light" loading="lazy"><span class="chip">Basking 102 F . probe</span></div>
+          <figcaption><span class="name">Spike</span><span class="species">Bearded dragon</span></figcaption>
+        </figure></li>
+        <li class="animal in" data-amb="juno"><figure>
+          <div class="ph"><img class="portrait" src="/images/keepers/juno.webp" width="512" height="512" alt="Juno, an illustrative ball python, coiled calmly with her head resting on her coils" loading="lazy"><span class="chip neutral">Last fed Oct 20 . 1,840 g</span></div>
+          <figcaption><span class="name">Juno</span><span class="species">Ball python</span></figcaption>
+        </figure></li>
+        <li class="animal in" data-amb="pearl"><figure>
+          <div class="ph"><img class="portrait" src="/images/keepers/pearl.webp" width="512" height="512" alt="Pearl, an illustrative lean senior grey tabby cat, sitting by a window" loading="lazy"><span class="chip neutral">Creatinine 2.1 to 2.4</span></div>
+          <figcaption><span class="name">Pearl</span><span class="species">Cat . 13 yrs</span></figcaption>
+        </figure></li>
+        <li class="animal in" data-amb="max"><figure>
+          <div class="ph"><img class="portrait" src="/images/keepers/max.webp" width="512" height="512" alt="Max, an illustrative golden retriever, in a lamplit living room" loading="lazy"><span class="chip">Heartworm due Fri</span></div>
+          <figcaption><span class="name">Max</span><span class="species">Golden retriever</span></figcaption>
+        </figure></li>
+        <li class="animal in" data-amb="bear"><figure>
+          <div class="ph"><img class="portrait" src="/images/keepers/bear.webp" width="512" height="512" alt="Bear, an illustrative senior yellow labrador with a grey muzzle, on a porch in afternoon light" loading="lazy"><span class="chip">Morning dose . given</span></div>
+          <figcaption><span class="name">Bear</span><span class="species">Labrador . senior</span></figcaption>
+        </figure></li>
+        <li class="animal in" data-amb="budgie"><figure>
+          <div class="ph"><img class="portrait pos-top" src="/images/keepers/budgie.webp" width="800" height="800" alt="Kiwi, an illustrative blue and white budgie, perched on a branch by a window" loading="lazy"><span class="chip neutral">Weigh-in 38 g . weekly</span></div>
+          <figcaption><span class="name">Kiwi</span><span class="species">Budgie</span></figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- band 1: Juno -->
+<section class="band pband" data-amb="juno" style="--pb:#211812" aria-label="Juno, ball python">
+  <picture>
+    <source media="(max-width:700px)" srcset="/images/bands/juno-916.webp">
+    <img src="/images/bands/juno-169.webp" width="1920" height="1080" alt="Juno, an illustrative ball python, coiled on a grey sofa in soft window light" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <p class="pb-who">Juno . ball python . fourth refusal</p>
+    <p class="pb-line">She refused a fourth time. It answers against <b>her own numbers</b>, not a care sheet.</p>
+  </div>
+</section>
+
+<!-- 3. THE RECORD -->
+<section class="band record" id="record" aria-labelledby="record-h" data-amb="juno">
+  <div class="pinwrap" id="record-pin">
+    <div class="stage wrap">
+      <div class="copy">
+        <p class="eyebrow">One file</p>
+        <h2 id="record-h">The health record that answers back.</h2>
+        <p class="sub">It keeps what happened: every weight, dose, photo and visit, dated, in one place you can hand to your vet. Each animal gets its own norms. The page is the same shape for all of them.</p>
+        <div class="tabs">
+          <img src="/images/keepers/health-tabs.webp" width="1000" height="316" alt="The Health tab in the app today: Symptoms, Meds, Vaccines, Visits, Recordings, Vitals, Feeding, Inventory, Notes and Enclosures" loading="lazy">
+          <p>The Health tab, a real screen from the app as it ships today. The card beside it is a proposed design.</p>
+        </div>
+      </div>
+      <article class="card" aria-label="A record card for the household (proposed design)">
+        <span class="tag">Proposed design</span>
+        <div class="hdr">
+          <img src="/images/keepers/spike.webp" alt="" width="56" height="56">
+          <div>
+            <div class="t">Spike <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="s">bearded dragon . 2 yrs . 412 g on Nov 9</div>
+          </div>
+          <div class="others" aria-label="Five more animals in the house">
+            <img src="/images/keepers/juno.webp" alt="" width="30" height="30"><img src="/images/keepers/pearl.webp" alt="" width="30" height="30"><img src="/images/keepers/max.webp" alt="" width="30" height="30"><img src="/images/keepers/bear.webp" alt="" width="30" height="30"><img src="/images/keepers/budgie.webp" alt="" width="30" height="30"><span>+5</span>
+          </div>
+        </div>
+        <p class="first">Since you were here: <b>six things changed</b> in the house.</p>
+        <p class="lbl">The rows, read back</p>
+        <ul class="rows" id="rows">
+          <li class="row"><img src="/images/keepers/spike.webp" alt=""><span class="w"><b>Spike</b> basking surface 102 F, probe.</span><span class="src"><i></i>you . today</span></li>
+          <li class="row"><img src="/images/keepers/juno.webp" alt=""><span class="w"><b>Juno</b> refused a fourth time; 40 g down since Oct 20.</span><span class="src"><i class="neutral"></i>feed log</span></li>
+          <li class="row"><img src="/images/keepers/pearl.webp" alt=""><span class="w"><b>Pearl</b> creatinine 2.1 to 2.4 since the Oct 3 sheet.</span><span class="src"><i class="neutral"></i>lab sheet</span></li>
+          <li class="row"><img src="/images/keepers/max.webp" alt=""><span class="w"><b>Max</b> heartworm due Friday.</span><span class="src"><i></i>schedule</span></li>
+          <li class="row"><img src="/images/keepers/bear.webp" alt=""><span class="w"><b>Bear</b> Sam gave the evening dose at 6:58.</span><span class="src"><i></i>Sam . 6:58</span></li>
+          <li class="row"><img src="/images/keepers/budgie.webp" alt=""><span class="w"><b>Kiwi</b> weigh-in, 38 g, weekly.</span><span class="src"><i class="neutral"></i>you . Sun</span></li>
+        </ul>
+        <div class="tl">
+          <span><b>Yesterday 2:14 AM</b> . asked about a skipped meal, watch</span>
+          <span><b>Nov 9</b> . weight 412 g . photo</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- band 2: Bear (the household beat, both phones) -->
+<section class="band pband right" data-amb="bear" style="--pb:#221a11" aria-label="Bear, labrador, senior">
+  <picture>
+    <source media="(max-width:700px)" srcset="/images/bands/bear-916.webp">
+    <img src="/images/bands/bear-169.webp" width="1920" height="1080" alt="Bear, an illustrative senior yellow labrador with a grey muzzle, looking up on a porch in afternoon light" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <p class="pb-who">Bear . labrador, senior . evening dose</p>
+    <p class="pb-line">Sam gave the evening dose at 6:58. <b>Both phones</b> know it.</p>
+  </div>
+</section>
+
+<!-- 4. THE COLLECTION -->
+<section class="band rack-sec" id="collection" aria-labelledby="rack-h" data-amb="juno">
+  <div class="stage wrap" data-step="5" id="rack-stage">
+    <div class="copy">
+      <p class="eyebrow">The collection</p>
+      <h2 id="rack-h">Ask at 2am. Log the temps. Hand your exotic vet the sheet.</h2>
+      <p class="sub">Temps, weights, feeds, sheds, per animal. When a female refuses her fourth meal, it answers against her own numbers, not a generic range.</p>
+      <ul class="pts">
+        <li>Your own rack ids. Fed, refused, last weight, one pass.</li>
+        <li>A refusal is the one event that matters for a snake, so it gets its own mark.</li>
+        <li>Your data exports; it is yours.</li>
+      </ul>
+    </div>
+    <div class="phonewrap">
+      <span class="tag">Proposed design</span>
+      <div class="phone" role="img" aria-label="Collection mode on feeding day, rack A (proposed design): five animals, their weights, a refusal marked, and an amber watch card for Juno">
+        <div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="status" aria-hidden="true"><span>6:30</span><span class="ic"></span></div>
+          <div class="sbody">
+            <div class="topbar"><div><div class="t">Feeding day . Rack A</div><div class="s">22 animals . <span class="aswap" id="cnt"><span class="a">8 of 22 done</span><span class="b b1">9 of 22 done</span><span class="b b2">10 of 22 done</span><span class="b b3">10 of 22 done</span><span class="b b4">11 of 22 done</span><span class="b b5">12 of 22 done</span></span></div></div><span class="achip" style="font-size:.85em">by rack</span></div>
+            <div class="acard">
+              <div class="rack">
+                <span class="id">A1</span><span class="nm"><b>Nova</b><small>female . 1,840 g</small></span><span class="tick" id="k1" aria-hidden="true"></span><span class="wt">1,840</span>
+                <span class="id">A2</span><span class="nm"><b>Kobe</b><small>male . 1,120 g</small></span><span class="tick" id="k2" aria-hidden="true"></span><span class="wt">1,120</span>
+                <span class="id">A3</span><span class="nm"><b>Juno</b><small id="k3n">refused x4 . -40 g</small></span><span class="tick" id="k3" aria-hidden="true"></span><span class="wt" id="k3w">1,790</span>
+                <span class="id">A4</span><span class="nm"><b>Pico</b><small>hatchling . eye cap</small></span><span class="tick" id="k4" aria-hidden="true"></span><span class="wt">62</span>
+                <span class="id">A5</span><span class="nm"><b>Sable</b><small>in shed</small></span><span class="tick" id="k5" aria-hidden="true"></span><span class="wt">1,460</span>
+              </div>
+            </div>
+            <div class="acard amber"><h4>Juno . season watch</h4><p>Fourth refusal in a row, 40 g down. Often normal for a cycling female while weight holds. Worth a vet call if the weight keeps dropping or she stops drinking. No pre-lay shed yet.</p></div>
+            <div class="acard"><h4>Spike . bearded dragon</h4>
+              <div class="kv"><div><div class="k">Basking</div><div class="v">102 F . probe</div></div><div><div class="k">UVB</div><div class="v">T5 10.0 . 7 mo</div></div><div><div class="k">Last shed</div><div class="v">12 days</div></div><div><div class="k">Last poop</div><div class="v">6 days</div></div></div>
+            </div>
+          </div>
+          <nav class="tabbar" aria-hidden="true"><span><i></i>Home</span><span class="on"><i></i>Collection</span><span><i></i>AI Chat</span><span><i></i>Health</span><span><i></i>Profile</span></nav>
+          <div class="homeind" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- band 3: Spike, the payoff band. The one band button lives here. -->
+<section class="band pband" data-amb="spike" style="--pb:#221811" aria-label="Spike, bearded dragon">
+  <picture>
+    <source media="(max-width:700px)" srcset="/images/bands/spike-916.webp">
+    <img src="/images/bands/spike-169.webp" width="1920" height="1080" alt="Spike, an illustrative bearded dragon, on a branch under the warm light of his basking lamp" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <p class="pb-who">Spike . bearded dragon . basking 102 F</p>
+    <p class="pb-line">It asks what his basking surface <b>reads</b> before it guesses.</p>
+    <a class="btn" href="/download/">Get the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- 5. HUSBANDRY FIRST -->
+<section class="band uvb" id="husbandry" aria-labelledby="uvb-h" data-amb="spike">
+  <div class="wrap">
+    <p class="eyebrow">Before it guesses</p>
+    <h2 id="uvb-h">It asks about your UVB before it guesses.</h2>
+    <p class="sub">What your basking surface reads with a temp gun, not the dial. What UVB, how old, how far, mesh or no mesh. Then it answers.</p>
+    <ul class="tiles in" id="tiles">
+      <li class="tile"><span class="k">Basking surface</span><span class="v"><span data-count="102">102</span> F<small>temp gun, not the dial</small></span><span class="q">The number a care sheet cannot know: yours, today, at the surface he sits on.</span></li>
+      <li class="tile"><span class="k">UVB</span><span class="v">T5 10.0<small>7 months . 12 in . no mesh</small></span><span class="q">Which tube, how old, how far, and whether a screen sits between it and the animal.</span></li>
+      <li class="tile"><span class="k">Last shed</span><span class="v"><span data-count="12">12</span> days<small>complete, toes clear</small></span><span class="q">Kept as a dated row, so the next one is a comparison, not a memory.</span></li>
+      <li class="tile watch"><span class="k">Last poop</span><span class="v"><span data-count="6">6</span> days<small>the row that changes tonight's answer</small></span><span class="q">The one that changes the answer tonight. It asks for it first.</span></li>
+    </ul>
+    <p class="after">If your species has no card, it tells you that instead of reciting a care sheet. It never gives a dose and it never tells you to stop something a vet put the animal on.</p>
+  </div>
+</section>
+
+<!-- 6. THE VET HANDOFF -->
+<section class="band vet" id="vet" aria-labelledby="vet-h" data-amb="spike">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="eyebrow">The appointment</p>
+      <h2 id="vet-h">Hand it to your vet.</h2>
+      <p class="sub">The last thirty days as a husbandry sheet, in the order they take the history. Each line labeled where it came from. The clinic is a recipient, never the author.</p>
+      <ul class="pts">
+        <li>A clear next step tonight, a dated record tomorrow, a one-page summary at the appointment.</li>
+        <li>A share link you control and can revoke.</li>
+      </ul>
+    </div>
+    <article class="sheet" id="sheet" aria-label="A sample husbandry sheet for Spike, in intake order">
+      <div class="top"><h3>Spike . bearded dragon</h3><span>Last 30 days . owner record . Nov 13</span></div>
+      <h4>Signalment</h4>
+      <table><tr><td>Species, sex, age</td><td>Pogona vitticeps, male, 2 yrs</td><td>owner</td></tr><tr><td>Weight</td><td>412 g (Nov 9), 418 g (Oct 26), 420 g (Oct 12)</td><td>owner</td></tr></table>
+      <h4>Husbandry</h4>
+      <table><tr><td>Basking surface</td><td>102 F, probe thermometer</td><td>owner . Nov 13</td></tr><tr><td>UVB</td><td>T5 HO 10.0, 7 months old, 12 in, no mesh</td><td>owner . Nov 13</td></tr><tr><td>Cool side, night</td><td>78 F, 68 F</td><td>owner . Nov 12</td></tr><tr><td>Substrate</td><td>tile</td><td>owner</td></tr></table>
+      <h4>Diet and output</h4>
+      <table><tr><td>Last fed</td><td>Nov 12, dubia x6 + greens, ate half</td><td>feed log</td></tr><tr><td>Refusals, 30 d</td><td>2 (Nov 8, Nov 10)</td><td>feed log</td></tr><tr><td>Last shed</td><td>12 days ago, complete</td><td>owner</td></tr><tr><td>Last stool</td><td>6 days ago</td><td>owner</td></tr></table>
+      <h4>Owner's concern</h4>
+      <p style="margin:0">"Eating less for a week, basking more, no stool since Friday."</p>
+      <div class="box"><b>What the owner was told (AI, not reviewed)</b><p>Possible causes to raise with the vet: hydration and impaction, given the gap in stool; the basking and UVB numbers sat within the ranges on his card. Suggested a vet visit this week; told to go now if he stopped eating entirely or the belly firmed.</p></div>
+      <div class="foot"><span>Owner-entered and AI-summarised. No veterinarian has looked at this sheet. No VCPR exists.</span><span>Shared by the owner from VetGPT. Link revocable by the owner. Nothing writes to your PIMS.</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- 7. CLOSE -->
+<section class="band close" id="get" aria-labelledby="close-h" data-amb="night">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center">Get the app</p>
+    <h2 id="close-h">Reptiles, birds, rabbits, fish and dozens of species. Husbandry built in.</h2>
+    <p class="sub">Free covers two animals and a few questions a day. The whole house is Premium. The record is always yours, no card.</p>
+    <p class="honest">Not a vet. Never a dose. Never replaces yours.</p>
+    <p class="honest2">General guidance from an AI, not an examination. Not a veterinary service. Your vet decides.</p>
+    <div class="badges" id="badges">
+      <a href="https://apps.apple.com/app/vetgpt/id6757766151" class="store-badge" aria-label="Download VetGPT on the App Store" target="_blank" rel="noopener">
+        <span class="store-badge-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></span>
+        <span class="store-badge-text"><span class="store-badge-label">Download on the</span><span class="store-badge-store">App Store</span></span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.vetgpt.app" class="store-badge" aria-label="Get it on Google Play" target="_blank" rel="noopener">
+        <span class="store-badge-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.18 1.28c-.2.22-.33.53-.33.93v19.57c0 .4.13.72.34.94l.05.05L14.3 11.73v-.25L3.23 1.23l-.05.05zM17.99 15.42l-3.7-3.7v-.25l3.7-3.69.08.05 4.38 2.49c1.25.71 1.25 1.87 0 2.58l-4.38 2.49-.08.03zM17.91 15.53L14.18 11.8 3.37 22.62c.41.43 1.09.49 1.85.06l12.69-7.15zM17.91 8.06L5.22 .91c-.76-.43-1.44-.37-1.85.06L14.18 11.8l3.73-3.74z"/></svg></span>
+        <span class="store-badge-text"><span class="store-badge-label">GET IT ON</span><span class="store-badge-store">Google Play</span></span>
+      </a>
+    </div>
+    <p class="legal">The animals shown are illustrative, not anyone's pets, and nothing on this page is a user's record. Screens tagged "Proposed design" are designs, not the app as it ships today; the Health tab is a real screen. The colour behind the page is taken from the animal on screen.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- partial:footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer-in">
+    <div class="site-footer-grid">
+      <div class="site-footer-brand">
+        <a href="/" class="site-brand" aria-label="VetGPT home">
+          <img src="/logo-nav.png" alt="" width="30" height="30">
+          <span class="site-wordmark">Vet<span class="g">GPT</span><sup>&trade;</sup></span>
+        </a>
+        <p>An AI pet health assistant for every animal in the house. Ask anything. Keep everything. Hand it to your vet.</p>
+      </div>
+      <nav aria-label="Product">
+        <p class="site-footer-title">Product</p>
+        <ul>
+          <li><a href="/download/">Download</a></li>
+          <li><a href="/reptile-health-tracker/">Reptiles</a></li>
+          <li><a href="/exotic-pet-care/">Exotics</a></li>
+          <li><a href="/aquarium-fish-health/">Aquarium</a></li>
+          <li><a href="/keepers/">Keepers</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="site-footer-title">Company</p>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="/partner/">Partner</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="mailto:hello@vetgpt.app">hello@vetgpt.app</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Social">
+        <p class="site-footer-title">Social</p>
+        <ul>
+          <li><a href="https://www.tiktok.com/@vetgpt" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://instagram.com/vetgptapp" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=1009581995577684" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <nav class="site-footer-guides" aria-label="Guides by species">
+      <p class="site-footer-title">Guides by species</p>
+      <ul>
+        <li><a href="/blog/bearded-dragon-not-eating/">Bearded dragon</a></li>
+        <li><a href="/blog/leopard-gecko-not-pooping/">Leopard gecko</a></li>
+        <li><a href="/blog/ball-python-health-checklist/">Ball python</a></li>
+        <li><a href="/blog/crested-gecko-not-eating/">Crested gecko</a></li>
+        <li><a href="/blog/axolotl-floating/">Axolotl</a></li>
+        <li><a href="/blog/guinea-pig-not-eating/">Guinea pig</a></li>
+        <li><a href="/blog/rabbit-not-eating-or-pooping/">Rabbit</a></li>
+        <li><a href="/blog/betta-laying-at-bottom/">Betta</a></li>
+        <li><a href="/blog/chicken-lethargic-standing-alone/">Chicken</a></li>
+        <li><a href="/blog/tortoise-runny-nose/">Tortoise</a></li>
+        <li><a href="/blog/parrot-fluffed-up-and-sleepy/">Parrot</a></li>
+        <li><a href="/blog/hamster-lethargic-not-moving/">Hamster</a></li>
+        <li><a href="/blog/senior-dog-pain-signs/">Senior dog</a></li>
+        <li><a href="/blog/senior-cat-health-guide/">Senior cat</a></li>
+        <li><a href="/blog/emergency-vet-guide/">Emergency vet</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer-legal">
+      <div>
+        <p class="site-footer-honest">Not a vet. Never a dose. Never replaces yours.</p>
+        <p class="site-footer-note">General guidance from an AI, not an examination. Not a veterinary service. Animals shown are illustrative, not anyone's pets.</p>
+      </div>
+      <p class="site-footer-copy">&copy; <span id="site-year">2026</span> VetGPT&trade;</p>
+    </div>
+  </div>
+</footer>
+<script>(function(){var y=document.getElementById('site-year');if(y){y.textContent=String(new Date().getFullYear());}})();</script>
+<!-- /partial:footer -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animals = Array.prototype.slice.call(document.querySelectorAll('.animal'));
+  var tiles = document.getElementById('tiles');
+  var rackStage = document.getElementById('rack-stage');
+
+  function setEndStates(){
+    animals.forEach(function(a){ a.classList.add('in'); });
+    tiles.classList.add('in');
+    rackStage.setAttribute('data-step','5');
+  }
+
+  /* the pill: hidden over the hero and over the store badges (both carry their own CTA), visible everywhere else */
+  var pill = document.getElementById('pill'), hero = document.querySelector('.hero'), badges = document.getElementById('badges');
+  var foot = document.querySelector('.site-footer'), bandBtn = document.querySelector('.pband .btn');
+  if (pill && 'IntersectionObserver' in window){
+    var heroIn = true, badgesIn = false, footIn = false, bandIn = false;
+    function pillState(){ pill.classList.toggle('show', !heroIn && !badgesIn && !footIn && !bandIn); }
+    new IntersectionObserver(function(es){ heroIn = es[0].isIntersecting; pillState(); }, {threshold:.15}).observe(hero);
+    new IntersectionObserver(function(es){ badgesIn = es[0].isIntersecting; pillState(); }, {threshold:.2}).observe(badges);
+    new IntersectionObserver(function(es){ footIn = es[0].isIntersecting; pillState(); }, {threshold:.3}).observe(foot);
+    if (bandBtn) new IntersectionObserver(function(es){ bandIn = es[0].isIntersecting; pillState(); }, {threshold:.05}).observe(bandBtn);
+  } else if (pill){ pill.classList.add('show'); }
+
+  /* ambient: the animal on screen tints the mesh (works without GSAP and under reduced motion) */
+  var PAL = {
+    spike:{amb:'#221811',mid:'#5f3f26',hi:'#d39869'},
+    juno:{amb:'#211812',mid:'#5a3c2a',hi:'#d39169'},
+    pearl:{amb:'#15181d',mid:'#2c3440',hi:'#9aa6b5'},
+    max:{amb:'#221911',mid:'#5f4126',hi:'#d39b69'},
+    bear:{amb:'#221a11',mid:'#5f4526',hi:'#d3a369'},
+    budgie:{amb:'#111b22',mid:'#28475d',hi:'#69a7d3'},
+    night:{amb:'#15181d',mid:'#2c3440',hi:'#9aa6b5'}
+  };
+  var root = document.documentElement, curAmb = null;
+  function setAmb(key){
+    var p = PAL[key]; if (!p || key === curAmb) return; curAmb = key;
+    root.style.setProperty('--amb', p.amb); root.style.setProperty('--mid', p.mid); root.style.setProperty('--hi', p.hi);
+  }
+  var paradeSec = document.getElementById('parade');
+  function paradeAmb(a){ var k = a.getAttribute('data-amb'); paradeSec.setAttribute('data-amb', k); setAmb(k); }
+  if ('IntersectionObserver' in window){
+    var aio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) setAmb(e.target.getAttribute('data-amb')); }); }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-amb]:not(.animal)'), function(s){ aio.observe(s); });
+  }
+  setAmb('spike');
+
+  if (reduce || !window.gsap || !window.ScrollTrigger){ setEndStates(); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+  var mm = gsap.matchMedia();
+
+  /* the markup ships finished (no-JS, reduced motion, blocked CDN all show the end state);
+     with motion available, rewind to the start state and let scroll drive it */
+  animals.forEach(function(a){ a.classList.remove('in'); });
+  tiles.classList.remove('in');
+  rackStage.setAttribute('data-step','0');
+
+  /* tiles fill in once on enter */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ tiles.classList.add('in'); countUp(); io.disconnect(); } }); }, {threshold:.35});
+  io.observe(tiles);
+  function countUp(){
+    tiles.querySelectorAll('[data-count]').forEach(function(el){
+      var to = +el.getAttribute('data-count'); var o = {v:0};
+      gsap.to(o,{v:to,duration:.7,ease:'power2.out',onUpdate:function(){ el.textContent = Math.round(o.v); }});
+    });
+  }
+
+  /* the feeding pass: plays through its five steps once the rack is in view */
+  var rackPlayed = false;
+  var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !rackPlayed){ rackPlayed = true; rio.disconnect();
+    for (var k=1;k<=5;k++){ (function(k){ setTimeout(function(){ rackStage.setAttribute('data-step', k); }, 500 + (k-1)*650); })(k); } } }); }, {threshold:.5});
+  rio.observe(rackStage);
+
+  /* the record rows converge */
+  function converge(len){
+    var rows = gsap.utils.toArray('#rows .row'), st;
+    if (len){ document.getElementById('record-pin').style.height = len; st = {trigger:'#record-pin', start:'top top', end:'bottom bottom', scrub:.6}; }
+    else { document.getElementById('record-pin').style.height = ''; st = {trigger:'#rows', start:'top 95%', end:'top 40%', scrub:.6}; }
+    var tl = gsap.timeline({scrollTrigger:st});
+    var from = [[-520,-260,-14],[380,-320,10],[-460,120,-8],[520,60,12],[-300,340,-10],[420,330,9]];
+    rows.forEach(function(r,i){
+      tl.from(r,{x:from[i][0],y:from[i][1],rotation:from[i][2],scale:.72,opacity:0,ease:'power3.out',duration:1}, i*.55);
+    });
+    tl.to({}, {duration:.6});
+  }
+
+  /* the sheet slides in as paper */
+  function sheet(){
+    gsap.from('#sheet',{y:160,rotation:2.2,opacity:.0,ease:'none',scrollTrigger:{trigger:'#sheet',start:'top 92%',end:'top 38%',scrub:.4}});
+  }
+
+  mm.add('(min-width: 900px)', function(){
+    var track = document.getElementById('track');
+    var parade = document.querySelector('.parade .pinwrap');
+    var stage = document.querySelector('.parade .stage');
+    function dist(){ return Math.max(0, track.scrollWidth - stage.clientWidth); }
+    parade.style.height = (window.innerHeight + dist() + 80) + 'px';
+    var tween = gsap.to(track,{x:function(){ return -dist(); },ease:'none',
+      scrollTrigger:{trigger:parade,start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true}});
+    animals.forEach(function(a){
+      ScrollTrigger.create({trigger:a,containerAnimation:tween,start:'left 72%',
+        onEnter:function(){ a.classList.add('in'); paradeAmb(a); }, onLeaveBack:function(){ a.classList.remove('in'); paradeAmb(animals[Math.max(0, animals.indexOf(a) - 1)]); }});
+    });
+    converge('120vh');
+    sheet();
+    return function(){ parade.style.height=''; animals.forEach(function(a){a.classList.remove('in');}); };
+  });
+
+  mm.add('(max-width: 899px)', function(){
+    var pio = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting || e.boundingClientRect.top < 0); }); }, {threshold:.45});
+    animals.forEach(function(a){ pio.observe(a); });
+    var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) paradeAmb(e.target); }); }, {root:document.getElementById('track'), rootMargin:'0px -40% 0px -40%', threshold:0});
+    animals.forEach(function(a){ cio.observe(a); });
+    converge(null);
+    sheet();
+    return function(){ pio.disconnect(); cio.disconnect(); };
+  });
+
+  /* pinned stages are 100svh; re-measure on orientation change only */
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function(){ if (Math.abs(window.innerWidth - lastW) > 80){ lastW = window.innerWidth; ScrollTrigger.refresh(); } });
+})();
+</script>
+</body>
+</html>
