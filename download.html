@@ -289,24 +289,30 @@
 
             // Apple campaign attribution (iOS): Apple ignores the Play-style referrer param —
             // it uses Custom Product Pages (ppid) + campaign tokens (ct/pt), which surface in
-            // App Store Connect -> App Analytics -> Campaigns. When UTMs are present we derive
-            // ct from utm_campaign (fallback utm_source) and pt from utm_source, so EVERY
-            // campaign is attributed automatically (no per-campaign edits). The 'kobe' CPP is
+            // App Store Connect -> App Analytics -> Campaigns. When UTMs are present we build
+            // ct as "<utm_source>_<utm_campaign>" (max 30 chars) so every source shows as its own
+            // campaign. pt MUST be Apple's numeric provider token (from ASC -> Campaigns ->
+            // Generate a Campaign Link) plus mt=8; until Dec 13 2026 pt carried the source name,
+            // which Apple ignores, so no iOS install was ever attributed. The 'kobe' CPP is
             // the only Approved/live CPP today and is loaded for TikTok traffic; other sources
             // still get ct/pt on the default page. Swap/extend the ppid map as CPPs go live.
             if (iosBtn && utmPairs.length) {
-                var ct = params.get('utm_campaign') || params.get('utm_source');
-                var pt = params.get('utm_source');
+                var src = (params.get('utm_source') || '').toLowerCase();
+                var camp = (params.get('utm_campaign') || '').toLowerCase();
+                var ct = (src && camp && camp !== src && camp.indexOf(src) !== 0) ? src + '_' + camp : (camp || src);
+                ct = ct.replace(/[^a-z0-9_\-]/g, '_').slice(0, 30);
+                var pt = '128450636'; // Apple provider token for this developer account
                 var CPP_BY_SOURCE = {
                   tiktok: 'd68f323f-9297-47b0-80ae-5940cc43673b',            // kobe (live)
                   rodriguezdarian: '21260437-b6be-4036-a799-c456142c0104',   // rodriguez CPP (submitted Jul 4, live on approval)
                   hissedoffexotics: 'f2f0dec7-6ae6-4841-ae1c-abe0b8fe4fcd'   // hissedoff CPP (submitted Jul 4, live on approval)
                 };
                 var appleParams = [];
-                var ppid = CPP_BY_SOURCE[(params.get('utm_source') || '').toLowerCase()];
+                // Show-specific campaigns (kninth_*) use the default product page, not a creator's CPP.
+                var ppid = camp.indexOf('kninth') === 0 ? null : CPP_BY_SOURCE[src];
                 if (ppid) appleParams.push('ppid=' + ppid);
                 if (ct) appleParams.push('ct=' + encodeURIComponent(ct));
-                if (pt) appleParams.push('pt=' + encodeURIComponent(pt));
+                if (ct) appleParams.push('pt=' + pt, 'mt=8');
                 var ibase = iosBtn.getAttribute('href');
                 if (appleParams.length && ibase.indexOf('ct=') === -1 && ibase.indexOf('ppid=') === -1) {
                     var ijoiner = ibase.indexOf('?') === -1 ? '?' : '&';
