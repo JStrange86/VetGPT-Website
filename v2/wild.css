@@ -1,0 +1,198 @@
+/* The demo is a separate, unmistakable action beside the two store badges. */
+#main .home .getrow .watchDemo,#main .weekplay{
+ display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;
+ color:#05392b;text-decoration:none;white-space:nowrap;letter-spacing:-.026em;
+ background:linear-gradient(115deg,#b2ffba 0%,#67f4ae 46%,#4be3b1 100%);
+ border:1px solid #08785654;border-radius:clamp(11px,.94vw,16px);gap:.52em;
+ padding:0 .95em 0 .65em;min-height:44px;line-height:1.12;
+ font-size:clamp(14px,1.14vw,18px);font-weight:800;
+ box-shadow:inset 0 1px 0 #ffffffa8,0 5px 15px #076e4b17;
+ transition:transform .24s ease,box-shadow .24s ease,background-color .22s;
+}
+#main .home .getrow .watchDemo:hover,#main .weekplay:hover{
+ transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff9,0 9px 24px #0759393d;
+}
+#main .home .watchDemo:active,#main .weekplay:active{transform:scale(.98)}
+#main .getrow .watchDemo span{display:inline}
+#main :is(.getrow,.weekly-grid) .watch-circle{width:1.98em;height:1.98em;flex:none;transition:transform .3s cubic-bezier(.2,1.4,.3,1)}
+#main button:is(:hover,:focus-visible) .watch-circle{transform:scale(1.09)}
+.watchDemo small{font-size:.76em;letter-spacing:-.015em;display:none;background:#034a3021;border-radius:22px;padding:.38em .56em;font-weight:740}
+#main .weekplay{min-height:58px;padding:0 1.2em 0 .8em;border-radius:34px}
+@media(min-width:1330px){.watchDemo small{display:inline}}
+@media(min-width:801px) and (max-width:1090px){
+ #main .home .getrow .watchDemo{font-size:13px;padding:0 10px 0 7px;gap:6px}
+ #main .getrow .watchDemo .watch-circle{width:24px}
+}
+@media(max-width:800px){
+ #main .home .getrow .watchDemo{padding:0 .78em 0 .55em;gap:.44em;font-size:clamp(13px,3.72vw,17px)}
+ #main .weekplay{font-size:15px;gap:.45em;padding:0 1em 0 .68em;min-height:52px}
+ html:not([data-os]) #main .home .getrow .watchDemo{min-width:44px;padding:0 .58em}
+ html:not([data-os]) #main .home .getrow .watchDemo span{display:none}
+}
+@media(max-width:360px){
+ #main .home .getrow .watchDemo{font-size:12px;padding:0 8px;gap:6px}
+ #main .weekplay{font-size:14px}
+}
+@media(min-width:801px) and (max-width:944px){
+ html:not([data-os]) #main .home .getrow .watchDemo{width:45px;padding:0}
+ html:not([data-os]) #main .home .getrow .watchDemo span{display:none}
+}
+/* Portraits load when in view. The still remains in place under every video. */
+.portrait-area{isolation:isolate;pointer-events:none}
+.portrait-area .shot{position:absolute;inset:0;opacity:0;--xpos:50%;--ypos:48%;transition:opacity .32s ease}
+.portrait-area .shot.on{opacity:1}
+.portrait-area .shot>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--xpos) var(--ypos);margin:0;transform:none}
+.film-control{z-index:3;position:absolute;bottom:clamp(20px,3vw,46px);right:var(--gutter);display:flex;gap:9px;align-items:center;justify-content:center;padding:0 16px;min-width:94px;min-height:44px;border-radius:32px;color:#093829;background:#fffef8ee;box-shadow:0 3px 17px #0002;font-size:15px;font-weight:730;letter-spacing:-.02em}
+.film-control[hidden]{display:none!important}
+.film-control i{height:14px;width:10px;border-inline:3.5px solid}
+.film-control:not([data-state=Pause]) i{border:7px solid transparent;border-left:10px solid;margin-right:-6px;width:0;height:0}
+.film-control:hover{background:#fff;transform:translateY(-1px)}
+.feature .pan .shot{left:auto;right:0;width:60%;mask-image:linear-gradient(90deg,transparent,black 24%)}
+.feature.fish .pan{background:linear-gradient(100deg,#02171f,#05232e)}
+.feature.fish .pan .shot{--xpos:37%;width:min(60%,105svh);right:max(0px,28% - 52.5svh)}
+.feature.dragon .pan{background:linear-gradient(105deg,#fff2d3,#f3cca4)}
+.feature.dragon .pan .shot{--xpos:35%;--ypos:26%;width:55%}
+@media(max-width:800px){
+ #main .feature .pan .shot{inset:auto 0 0;width:100%;height:min(58%,96vw);--xpos:32%;--ypos:40%;mask-image:linear-gradient(transparent,black 24%)}
+ #main .feature.fish .pan .shot{height:min(55%,99vw)}
+ #main .feature{padding-top:clamp(55px,8svh,94px);padding-bottom:min(87vw,505px)}
+ #main .feature.dragon .pan .shot{--ypos:25%}
+}
+/* Keep room for both the real app screen and the animal on every selection. */
+#logs{--field:#041a22;--inklog:#fbfffa;--recordAccent:#94eddc;background:var(--field);color:var(--inklog);transition:background .36s ease,color .22s ease}
+#logs[data-species=snake]{--field:#101f16;--recordAccent:#e1eca2}
+#logs[data-species=pig]{--field:#260e19;--recordAccent:#ffc2ae}
+#logs[data-species=bird]{--field:#b5dcd2;--inklog:#102928;--recordAccent:#0d5f52}
+#logs[data-species=dragon]{--field:#fbe3bb;--inklog:#27221a;--recordAccent:#884017}
+#logs .tag{color:var(--recordAccent)}
+#logs .species{gap:9px;max-width:360px}
+#logs .species button{border-color:color-mix(in srgb,currentColor 40%,transparent);color:inherit;padding:.71em 1.08em}
+#logs .species button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+#logs .species button[aria-pressed=true]{background:var(--inklog);color:var(--field);border-color:var(--inklog)}
+#logs .info h3{color:var(--recordAccent);font-size:clamp(22px,2vw,34px)}
+#logs .info p{font-size:clamp(16px,1.32vw,21px);max-width:min(20em,100%)}
+#logs .habitat{inset:0 0 0 auto;width:48%;z-index:-1;mask-image:linear-gradient(to right,transparent,black 23%)}
+#logs .habitat .shot{--xpos:29%}
+#logs .habitat .shot[data-pet-name=fish]{--xpos:27%}
+#logs .habitat .shot[data-pet-name=dragon]{--xpos:29%;--ypos:32%}
+#logs .film-control{right:calc(var(--gutter) * .7)}
+@media(min-width:801px){
+ #logs .wrap{min-height:clamp(685px,88svh,1000px);display:grid;grid-template-columns:35% 25% 1fr;align-content:center;grid-template-rows:auto auto;row-gap:clamp(34px,4vw,62px);column-gap:0;padding:66px 0}
+ #logs .device{justify-self:center;--phone:min(19vw,32svh,304px)}
+ #logs .info{min-height:8.8em}
+ #logs .info,#logs .pick{padding-right:min(2vw,32px)}
+ #logs h2{font-size:clamp(45px,5.25vw,91px);letter-spacing:-.062em}
+}
+@media(min-width:801px) and (max-width:1080px){
+ #logs .wrap{grid-template-columns:38% 26% auto;min-height:660px}
+ #logs .device{--phone:21vw}
+ #logs .species button{font-size:14px;padding:11px 14px}
+ #logs .habitat{width:44%}
+ #logs .habitat .shot{--xpos:15%}
+}
+@media(max-width:800px){
+ #logs .wrap{position:relative;min-height:0;padding:clamp(36px,6vw,64px) 0 0;gap:18px}
+ #logs h2{margin:.35em 0 .5em}
+ #logs .species{max-width:100%;gap:8px}
+ #logs .species button{padding:10px 14px;min-height:44px}
+ #logs .info{min-height:111px;width:100%}
+ #logs .info h3{font-size:22px;margin-bottom:5px}
+ #logs .info p{max-width:30em}
+ #logs .device{--phone:min(38vw,225px);padding:0 0 38px;min-height:min(92vw,510px)}
+ #logs .phone{left:0;transform:rotate(-4deg)}
+ #logs .habitat{width:78%;height:min(102vw,568px);right:calc(-1 * var(--gutter));top:auto;mask-image:linear-gradient(transparent,black 18%),linear-gradient(90deg,transparent,black 25%);mask-composite:intersect}
+ #logs .habitat .shot{--xpos:8%;--ypos:44%}
+ #logs .habitat .shot[data-pet-name=fish]{--xpos:6%}
+ #logs .film-control{right:0;bottom:20px}
+}
+@media(max-width:360px){
+ #logs .species button{padding:10px 12px}
+ #logs .info{min-height:136px}
+}
+/* Let the reading pages settle after one pass. */
+.lead .scene.portrait-area{width:100%;height:100%}
+.lead .scene .shot{width:56%;left:auto;--xpos:39%;--ypos:24%;mask-image:linear-gradient(to right,transparent,black 30%)}
+.lead .scene:after{z-index:1}
+.spotlight .cover-art{inset:0 0 0 auto;width:59%;mask-image:linear-gradient(to right,transparent,black 32%)}
+.spotlight .cover-art .shot{--xpos:38%;--ypos:26%}
+.spotlight .film-control{bottom:22px;right:24px}
+.quick .mini{display:block;position:relative;border-radius:50%;width:43px;height:43px;overflow:hidden}
+.quick .mini :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.quick .mini video{opacity:0;pointer-events:none;transition:opacity .14s}
+.quick .mini video.now{opacity:1}
+@media(max-width:800px){
+ .quick .mini{width:35px;height:35px}
+ .lead .scene.portrait-area{height:clamp(260px,80vw,380px);inset:0 0 auto 0}
+ .lead .scene .shot{width:100%;mask-image:none;--ypos:29%}
+ .lead .film-control{top:calc(var(--bar) + 8px);right:var(--gutter);bottom:auto}
+ .spotlight .cover-art{inset:0;width:100%;mask-image:linear-gradient(180deg,black 34%,transparent 94%)}
+ .spotlight .cover-art .shot{--xpos:7%;--ypos:25%}
+ .spotlight .cover-art:after{z-index:1}
+ .spotlight .film-control{top:14px;right:14px;bottom:auto}
+ .lead .film-control,.spotlight .film-control{min-width:44px;padding:0;border-radius:50%}
+ .lead .film-control span,.spotlight .film-control span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #main .home .getrow .watchDemo,#main .weekplay,.film-control{transform:none!important}
+}
+
+/* Editorial crops leave clear space for the article title, navigation and reading controls. */
+@media(min-width:801px){
+ .lead .scene .shot,.spotlight .cover-art{mask-image:linear-gradient(109deg,transparent 11%,black 32%)}
+ .lead .scene:after{
+   background:linear-gradient(#041619b8,transparent 19%),linear-gradient(90deg,#041619 1%,#0416195c 38%,transparent 65%),linear-gradient(0deg,#041619ab,transparent 27%)}
+ .lead .scene .shot{width:57%;--xpos:28%}
+ .spotlight .cover-art{width:57%}
+ .spotlight .cover-art .shot{--xpos:26%}
+}
+@media(max-width:800px){
+ .guide .lead .scene.portrait-area{height:clamp(285px,86vw,410px);mask-image:linear-gradient(black 50%,transparent 99%)}
+ .guide .lead .scene .shot{top:42px;--ypos:22%;mask-image:linear-gradient(transparent,black 24%)}
+ .guide .lead .scene:after{background:linear-gradient(180deg,#041619cc 1%,#04161955 26%,transparent 42%,#041619f5 84%,#041619)}
+ #main .lead .wrap h1{margin-top:clamp(101px,33vw,169px)}
+ .guide .lead .film-control{top:calc(var(--bar) + 9px)}
+ .guide .lead .crumbs{width:fit-content}
+ .spotlight .cover-art{mask-image:none}
+ .spotlight .cover-art:after{background:linear-gradient(180deg,transparent 25%,#02131573 42%,#041414 68%)}
+ .spotlight .cover-art .shot{height:90%;--ypos:32%}
+ #main .library .spotlight{min-height:clamp(384px,117vw,540px);align-items:flex-end;padding:0 clamp(19px,5vw,40px) 25px}
+ #main .spotlight .feature-copy{position:static;padding:0;align-self:flex-end}
+ .spotlight .feature-copy h2{text-shadow:0 1px 10px #04141466}
+}
+@media(min-width:520px) and (max-width:800px){
+ #main .library .spotlight{min-height:510px}
+ .guide .lead .scene .shot{--ypos:30%}
+}
+@media(max-width:360px){
+ #main .library .spotlight{min-height:400px}
+}
+@media(min-width:801px) and (max-width:950px){
+ #logs .wrap{grid-template-columns:37% 26% 1fr}
+ #logs .habitat{width:45%}
+}
+#logs .habitat .shot[data-pet-name=snake]{--xpos:1%;left:8%}
+#logs[data-species=snake] .habitat{mask-image:linear-gradient(to right,transparent 8%,black 20%)}
+#logs .habitat .shot[data-pet-name=fish]{--xpos:5%}
+@media(min-width:801px) and (max-width:1080px){
+ #logs .habitat .shot[data-pet-name=snake]{left:10%}
+ #logs .habitat .shot[data-pet-name=pig]{--xpos:22%}
+}
+@media(max-width:800px){
+ #logs .habitat .shot[data-pet-name=snake]{left:12%}
+ #logs[data-species=snake] .habitat{mask-image:linear-gradient(transparent,black 18%),linear-gradient(90deg,transparent 12%,black 26%);mask-composite:intersect}
+}
+#logs .species{max-width:294px}
+#logs .habitat .shot[data-pet-name=fish] :is(img,video){
+ height:auto;aspect-ratio:1/1;top:50%;bottom:auto;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 10%,#000 91%,transparent)
+}
+@media(min-width:801px){
+ .lead .scene .shot,.spotlight .cover-art{
+  mask-image:linear-gradient(100deg,transparent 10%,black 36%),linear-gradient(90deg,transparent,black 15%);
+  mask-composite:intersect
+ }
+ .lead .scene:after{background:linear-gradient(180deg,#041619b5,transparent 22%),linear-gradient(90deg,#041619 3%,#0416194d 38%,transparent 67%),linear-gradient(0deg,#041619ad,transparent 27%)}
+}
+@media(max-width:800px){
+ #logs .species{max-width:270px}
+ #logs .habitat .shot[data-pet-name=fish] :is(img,video){top:48%;width:95%;left:5%}
+}

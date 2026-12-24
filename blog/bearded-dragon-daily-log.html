@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18007593933"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18007593933');
+gtag('config', 'G-LQK6G7TGL3');
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<script>
+(function(){
+ const ua=navigator.userAgent;
+ const os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':'';
+ if(os)document.documentElement.dataset.os=os;
+})();
+</script><title>A bearded dragon's daily log | VetGPT</title>
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:DM;src:url(/v2/assets/9fea608a947e.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#101d24;--leaf:#1db954;--paper:#faf9f4;--gutter:clamp(36px,6vw,116px);--bar:clamp(78px,7vw,108px);--w:1440px}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--paper)}
+body{margin:0;color:var(--ink);font:500 16px/1.45 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#b9f5cb;color:#102018}
+h1,h2,h3,p,figure{margin:0}
+svg,img{display:block}
+svg{width:1.3em;height:1.3em;flex:none}
+a,button{cursor:pointer;font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
+button{padding:0;border:none;background:none}
+:focus-visible{outline:3px solid #006fd4;outline-offset:5px}
+.skip{position:fixed;top:-100px;left:10px;background:white;color:var(--ink);z-index:11;padding:12px}
+.skip:focus{top:12px}
+.wrap,.bar,.scroll{width:min(calc(100% - var(--gutter) * 2),var(--w));margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:10;transition:color .35s,background .35s,box-shadow .35s;view-transition-name:navbar}
+.bar,.foot-top,nav,.legal{display:flex;align-items:center;justify-content:space-between}
+.bar{height:var(--bar);transition:height .35s}
+header.stuck,header.open{background:rgb(252 251 247 / .95);box-shadow:0 1px 0 #15261a0d;backdrop-filter:blur(16px);color:var(--ink)}
+header.stuck .bar{height:70px}
+.brand{display:inline-flex;align-items:center;font-size:clamp(28px,2.25vw,36px);letter-spacing:-.073em;line-height:1;font-weight:850}
+.brand span{color:#1DB954}
+.brand sup{font-size:.31em;letter-spacing:-.055em;margin:0 0 1.46em .25em;font-weight:800}
+.brand .paw{width:1.18em;height:1.18em;margin-right:.22em}
+nav{gap:clamp(18px,2.35vw,44px);font-size:clamp(15px,1.12vw,18px);font-weight:650;letter-spacing:-.035em}
+nav a{padding:10px 0;position:relative}
+nav a:after,.back:after{content:"";position:absolute;bottom:5px;left:0;right:0;transform-origin:left;transform:scaleX(0);height:2px;background:currentColor;transition:transform .25s}
+nav a:is(:hover,[aria-current]):after,.back:hover:after{transform:scaleX(1)}
+.hamb{display:none}
+.pill,.back{display:inline-flex;align-items:center;gap:12px;padding:0 23px;height:50px;border-radius:80px;font-size:16px;font-weight:700;letter-spacing:-.035em;transition:background .2s,transform .2s;color:white;background:var(--ink)}
+.pill.light{background:white;color:var(--ink)}
+.pill svg,.back svg{width:18px;stroke-width:2.2;transition:transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.pill:hover .up{transform:translate(2px,-2px)}
+.pill:hover .arr{transform:translateX(3px)}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(720px,100svh,max(810px,72vw));overflow:hidden;padding:calc(var(--bar) + 32px) 0 max(100px,8vh)}
+.scene{position:absolute;inset:0;z-index:-2;pointer-events:none;transform-origin:74% 53%}
+.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.intro{position:relative;z-index:1;pointer-events:none}
+.intro>*{pointer-events:auto;width:fit-content}
+.tag,.boundary,.scroll,.free,.bubble,.choose,.stores{display:flex;align-items:center}
+.tag{gap:8px;font-size:clamp(14px,1.08vw,17px);letter-spacing:-.022em;font-weight:700;line-height:1.3}
+.spark{width:1.35em;height:1.35em}
+.tag .spark{color:#087947}
+h1,h2{font-weight:700;letter-spacing:-.062em;line-height:.97;text-wrap:balance}
+h1{font-size:min(6.35vw,112px);margin:.24em 0 .3em -.054em}
+h2{font-size:clamp(48px,5.2vw,86px)}
+.dek{font-size:clamp(18px,1.53vw,26px);max-width:min(38vw,23.6em);line-height:1.42;letter-spacing:-.032em}
+.free{font-size:clamp(15px,1.15vw,19px);letter-spacing:-.026em;gap:.3em;margin:clamp(24px,4.1vh,46px) 0 14px}
+.free b{font-weight:780}
+.stores{gap:12px;flex-wrap:wrap}
+.store{display:block;border-radius:12px}
+.badge{font:500 clamp(20px,1.62vw,26px)/1.05 Arial,sans-serif;letter-spacing:-.035em;display:flex;align-items:center;justify-content:center;gap:.38em;height:2.63em;width:8.45em;border-radius:.56em;color:#fff;background:#080909;transition:transform .25s,box-shadow .25s}
+.ios .badge{font-size:clamp(20px,1.62vw,26px)}
+.ios .badge>span{font-size:1.07em;font-weight:600}
+.badge svg{width:1.32em;height:1.32em}
+.badge small{display:block;letter-spacing:.01em;font-size:.46em;margin:0 0 .14em}
+.android .badge small{letter-spacing:.035em;font-weight:500}
+.badge>span{text-align:left}
+.store:hover .badge{transform:translateY(-3px);box-shadow:0 8px 20px #0a1b282b}
+.boundary{font-size:clamp(13px,1vw,16px);gap:6px;letter-spacing:-.014em;margin-top:18px;opacity:.85}
+.boundary svg{width:1.18em}
+.scroll{position:absolute;inset:auto 0 clamp(24px,4.2svh,55px);gap:12px;font-size:15px;letter-spacing:-.02em;font-weight:650;pointer-events:none}
+.scroll>*{pointer-events:auto}
+.scroll span{border:1px solid #12253570;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;transition:transform .25s}
+.scroll:hover span{transform:translateY(4px)}
+.scroll .down{width:18px}
+footer{background:#0f2025;color:white;padding:68px 0 33px}
+.legal{border-top:1px solid #ffffff30;margin-top:52px;padding-top:28px;font-size:14px;color:#d2dede}
+.phone{width:var(--phone,300px);padding:calc(var(--phone,300px)*.031);border-radius:calc(var(--phone,300px)*.15);position:relative;background:linear-gradient(116deg,#999 1%,#313235 9%,#161617 19%,#777 45%,#212020 75%,#545254 86%,#aaa 95%);box-shadow:inset 0 0 0 1px #151516,inset 0 0 0 2px #f2f2f242,0 3px 3px #08111336, 0 22px 35px -12px #18101b55,0 50px 95px -30px #231b303d}
+.glass{border-radius:calc(var(--phone,300px)*.125);position:relative;overflow:hidden;background:#111;box-shadow:0 0 0 3px #090909;aspect-ratio:1206/2622}
+.glass:after{content:"";position:absolute;top:1.35%;left:35%;width:30%;height:3.8%;border-radius:40px;background:#030303}
+.display{width:100%;height:100%;display:block;position:absolute;inset:0}
+@media(max-width:1050px) and (min-width:801px){
+ :root{--gutter:4vw}
+ .portrait{object-position:40% 20%}
+ .dek{max-width:41vw}
+ nav{font-size:14px;gap:18px}
+ .bar .pill{height:44px;padding:0 17px;font-size:14px}
+ .badge,.ios .badge{font-size:18px}
+}
+@media(max-width:800px){
+ :root{--gutter:5vw;--bar:72px}
+ .bar{gap:12px}
+ .brand{font-size:26px;margin-right:auto}
+ header.stuck .bar{height:62px}
+ .bar .pill{font-size:14px;height:38px;gap:6px;padding:0 15px}
+ .bar .pill svg{width:14px}
+ .hamb{display:grid;place-content:center;width:40px;height:44px;margin-right:-9px;gap:6px}
+ .hamb i{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+ .open .hamb i:first-child{transform:translateY(4px) rotate(45deg)}
+ .open .hamb i:last-child{transform:translateY(-4px) rotate(-45deg)}
+ .bar nav{display:none;position:absolute;inset:100% 0 auto;padding:14px var(--gutter) 30px;background:var(--paper);box-shadow:0 12px 24px #0917221c}
+ .open nav{display:grid;gap:0;font-size:24px;justify-content:stretch}
+ .open nav a{border-top:1px solid #142c2a26;padding:15px 0}
+ .open nav a:after{display:none}
+ .hero{display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--bar) + clamp(10px,2vh,26px)) 0 0;min-height:100svh}
+ .intro{display:flex;align-items:center;text-align:center;flex-direction:column}
+ .tag{font-size:14px;gap:7px}
+ h1{font-size:clamp(42px,12.8vw,80px);margin:.29em auto .33em;letter-spacing:-.06em}
+ .dek{max-width:min(23em,100%);font-size:clamp(16px,4.25vw,20px);line-height:1.34;letter-spacing:-.029em;text-wrap:pretty}
+ .free{margin:clamp(17px,2.45svh,26px) auto 11px;font-size:clamp(13px,3.65vw,16px)}
+ .stores{gap:2.5vw;justify-content:center}
+ .badge,.ios .badge{font-size:min(4.98vw,21px)}
+ .boundary{font-size:clamp(12px,3.2vw,14px);margin-top:13px}
+ .scroll{display:none}
+ footer{padding:40px 0}
+ .foot-top,.legal{flex-wrap:wrap;gap:22px}
+ .foot-top nav{order:3;gap:15px;flex-wrap:wrap;font-size:14px}
+ .foot-top .pill{height:40px;font-size:14px;padding:0 16px}
+ .legal{font-size:13px;gap:6px;margin-top:28px}
+}
+@media(max-width:360px){
+ .brand{font-size:22px}
+ .bar .pill{font-size:13px;padding:0 12px}
+ .bar{gap:7px}
+ .free{font-size:12px}
+ .foot-top{gap:12px}
+}
+@media(max-height:705px) and (max-width:800px){
+ :root{--bar:60px}
+ .hero{padding-top:calc(var(--bar) + 5px)}
+ h1{font-size:min(11.7vw,52px)}
+ .free{margin-top:12px}
+}
+
+.scroll b{font-weight:inherit}
+.unit{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:650;letter-spacing:.03em}
+.unit span{display:block;height:2px;width:80px;background:#cdd2ce}
+.unit i{display:block;height:100%;background:currentColor}
+.book{display:grid;grid-template-columns:1fr 1.16fr;align-items:start}
+.stage{position:sticky;top:70px;height:min(1000px,calc(100svh - 70px));display:grid;place-items:center;grid-area:1/2;isolation:isolate;--phone:min(23vw,34svh,360px);--c:min(43vw,67vh,690px)}
+.stage>*{grid-area:1/1}
+.orb,.orbit{border-radius:50%;z-index:-1;width:var(--c);aspect-ratio:1;height:auto;transition:background .7s,transform .85s cubic-bezier(.2,.64,.2,1)}
+.orb{background:#b9d6ee}
+.orbit{overflow:visible;border-radius:0;width:calc(var(--c) * 1.14);color:#11273380}
+.stage .phone{transform:rotate(6deg);transition:transform .8s cubic-bezier(.25,.7,.16,1)}
+.stamp{display:grid;place-items:center;width:calc(var(--c) * .185);height:calc(var(--c) * .185);border-radius:50%;background:white;box-shadow:0 12px 26px #00102626;transform:translate(165%,-142%) rotate(24deg);transition:transform .85s cubic-bezier(.25,.7,.16,1)}
+.stamp svg{width:55%;height:55%}
+.tour[data-current="1"] .orb{background:#ffc7b7}
+.tour[data-current="1"] .orbit{transform:rotate(80deg)}
+.tour[data-current="1"] .phone{transform:rotate(-5deg)}
+.tour[data-current="1"] .stamp{transform:translate(160%,112%) rotate(-16deg)}
+.tour[data-current="2"] .orb{background:#b6e7da}
+.tour[data-current="2"] .orbit{transform:rotate(165deg)}
+.tour[data-current="2"] .stamp{transform:translate(-172%,85%) rotate(-18deg)}
+.tour[data-current="2"] .phone{transform:rotate(0)}
+.display.other{opacity:0;transform:scale(.97)}
+.display{transition:opacity .35s,transform .5s}
+.chapters{grid-area:1/1}
+.step{min-height:clamp(540px,calc(92svh - 64px),900px);display:flex;align-items:flex-start;justify-content:center;flex-direction:column;max-width:93%}
+.step h2,.feature h2,.price h2{margin:.39em 0 .36em -.045em}
+.step p,.price p,.feature p,.catalog p,.article p,.article li{font-size:clamp(18px,1.5vw,24px);letter-spacing:-.033em;line-height:1.5;max-width:23em;text-wrap:pretty}
+.next{display:flex;align-items:center;gap:10px;font-weight:720;font-size:17px;letter-spacing:-.025em;margin-top:27px;padding:8px 0;border-bottom:1px solid}
+.next svg{width:1em}
+.feature{position:relative;display:flex;align-items:center;min-height:clamp(625px,93svh,70vw);isolation:isolate;overflow:hidden;background:var(--paper)}
+.feature .pan{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.backdrop{width:100%;height:100%;object-fit:cover;object-position:25% center}
+.feature .pill{margin-top:36px}
+.fish{color:white}
+.fish .pan{background:#03171e}
+.fish .backdrop{position:absolute;width:83%;right:0;mask-image:linear-gradient(90deg,transparent,black 30%)}
+.fish .tag .spark{color:#52da8a}
+.feature p{max-width:min(35vw,22em)}
+.price>.wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;padding:clamp(90px,12vw,200px) 0}
+.price .stores{margin-top:30px}
+.details{border-top:1px solid #182f3347}
+details{border-bottom:1px solid #182f3347}
+summary{font-size:clamp(18px,1.54vw,25px);letter-spacing:-.04em;font-weight:650;list-style:none;cursor:pointer;display:flex;align-items:center;gap:15px;justify-content:space-between;padding:26px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:430;font-size:30px;line-height:1;transition:transform .35s}
+details[open] summary:after{transform:rotate(45deg)}
+.details p{margin:-6px 0 24px;max-width:100%;font-size:clamp(17px,1.25vw,20px)}
+@media(max-width:800px){
+ h2{font-size:clamp(38px,9.9vw,64px)}
+ .tour{padding:0 0 30px}
+ .book{display:block}
+ .stage{height:49svh;top:62px;z-index:1;background:linear-gradient(var(--paper) 95%,transparent);--phone:min(19.6svh,46vw);--c:min(76vw,39svh)}
+ .chapters{margin-top:-3vh}
+ .step{scroll-margin-top:44svh;min-height:64svh;padding:7svh 0 16svh;max-width:100%;justify-content:flex-start}
+ .step:last-of-type{min-height:42svh;padding-bottom:5svh}
+ .step h2{margin:.32em 0}
+ .step p,.feature p,.price p{max-width:min(27em,100%);font-size:17px}
+ .next{margin-top:14px;font-size:15px}
+ .unit{font-size:13px}
+ .feature{min-height:max(680px,100svh);align-items:flex-start;padding:74px 0 55vw}
+ .feature .wrap{padding:0 3vw}
+ .feature .pill{margin-top:24px}
+ .feature .backdrop{position:absolute;bottom:0;right:0;width:100%;height:55%;mask-image:linear-gradient(transparent,black 26%);object-position:48% center}
+ .feature p{max-width:22em}
+ .price>.wrap{display:block;padding:74px 0}
+ .price .stores{justify-content:flex-start}
+ .details{margin-top:45px}
+ summary{padding:20px 0}
+ .details p{font-size:16px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .book{display:grid}
+ .stage{height:calc(100svh - 70px);--phone:31svh;--c:62svh;grid-area:1/2}
+ .chapters{margin:0}
+ .step{scroll-margin-top:0;padding:44px 0;min-height:100svh}
+ .step h2{font-size:36px}
+ .step p{font-size:16px}
+}
+
+@media(max-width:800px){
+ html{scroll-padding-top:62px}
+ .bar nav{max-height:calc(100dvh - var(--bar));overflow-y:auto}
+ .bar .pill,.hamb,.avatar{position:relative}
+ .bar .pill:before,.avatar:before{position:absolute;content:"";inset:-4px}
+}
+@media(min-width:801px) and (max-aspect-ratio:4/5){
+ .hero{min-height:min(100svh,108vw)}
+ .scene .portrait{object-position:42% top}
+ .stage{height:78vw;top:calc(50svh - 36vw)}
+ .step{min-height:80vw}
+ .stage .phone{--phone:27vw}
+}
+@media(min-width:801px) and (min-aspect-ratio:21/10){
+ .hero{min-height:49vw}
+}
+@media(min-width:1750px){
+ .intro .dek{max-width:22em}
+}
+@media(min-width:2080px){
+ .hero{min-height:1030px}
+ .hero .scene{inset:0 auto 0 calc(50% - 900px);width:2000px;mask-image:linear-gradient(90deg,transparent,black 13%,black 85%,transparent)}
+}
+@media(max-width:390px){
+ .step p{font-size:16px}
+ .next{margin-top:11px}
+}
+@media(max-width:800px) and (max-height:715px){
+ .stage{height:44svh;--phone:min(17.75svh,45vw);--c:min(74vw,36svh)}
+ .step{scroll-margin-top:39svh;min-height:63svh}
+ .step:last-of-type{min-height:52svh}
+ .step h2{font-size:clamp(31px,9vw,44px)}
+}
+@media(max-width:800px) and (max-height:560px) and (orientation:landscape){
+ .stage{height:calc(100svh - 70px);--phone:31svh;--c:62svh}
+ .step{scroll-margin-top:0}
+}
+@media(max-width:360px){
+ .badge{min-height:44px}
+}
+@media(min-width:801px) and (max-width:925px){
+ .price .stores{gap:8px}
+}
+@media(min-width:570px) and (max-width:800px){
+ .hero .scene{min-height:73vw}
+ .hero .scene img{object-position:100% 0}
+}
+@media(prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()){
+  .step h2,.copy h2,.price h2,.catalog h2,.call h2,.reading h2{
+   animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%;
+  }
+  @keyframes rise{from{translate:0 32px;opacity:.2}to{translate:0;opacity:1}}
+ }
+}
+
+.passage{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper)}.passage svg{width:clamp(64px,7vw,112px);height:auto}
+summary:after{flex:none;width:30px;text-align:center;margin-right:8px}
+@media(max-width:800px){.bar nav a{min-height:48px}.hamb{margin-right:-7px}}
+
+.official{width:1.25em;height:1.25em;border-radius:26%;margin-right:.29em;box-shadow:0 1px 4px #102b3621}
+.passage .official{width:82px;height:82px;margin:0}
+[hidden]{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50%;color:#fff;background:var(--ink);padding:14px 22px;border-radius:22px;font-size:15px;box-shadow:0 4px 24px #00121540;max-width:90vw;width:max-content;z-index:24}
+.toast:empty{display:none}
+.toast input{display:block;padding:10px;margin:6px 0;background:white;color:var(--ink);font-size:16px;max-width:100%}
+.eyebrow{font-size:12px;line-height:1.3;font-weight:760;letter-spacing:.11em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dial{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #21333335;border-radius:50%;transition:background .25s,border-color .25s}
+.dial:hover{background:#183a3412;border-color:currentColor}
+.dial svg{width:19px}
+@media(max-width:865px) and (min-width:801px){.bar nav,.foot-top nav{font-size:13px;gap:13px}.bar .brand,.foot-top .brand{font-size:25px}}
+@media(max-width:800px){.foot-top nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.foot-top nav a{justify-self:start}.foot-top nav a:after{bottom:6px}.foot-top nav{width:100%}.brand{font-size:24px}}
+@media(max-width:360px){.brand{font-size:21px}.bar .pill{padding:0 10px}.foot-top .pill{font-size:13px;padding:0 13px}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.badge>span{white-space:nowrap}
+
+.guide header:not(.open,.stuck){color:#fff}
+.guide header:not(.open,.stuck) .pill{background:white;color:var(--ink)}
+.lead{display:flex;align-items:stretch;justify-content:center;flex-direction:column;padding:calc(var(--bar) + 32px) 0 38px;min-height:clamp(740px,100svh,76vw);color:white;background:#041619}
+.lead .portrait{left:5%;object-position:40% 35%;mask-image:linear-gradient(90deg,transparent,black 26%)}
+.lead .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#031518 0%,#03151866 39%,transparent 61%),linear-gradient(0deg,#031518ca,transparent 22%)}
+.crumbs,.crumbs a,.keylinks,.keylinks a,.danger h2,.productline,.contents button,.credit,.tools,.also li,.also li a,.print,.refs a,figcaption{display:flex;align-items:center;gap:9px}
+.crumbs,.crumbs a{gap:12px;font-weight:600;font-size:15px}
+.crumbs{color:#cbdada}
+.crumbs a{color:white}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .dial{margin-left:8px;width:38px;height:38px;border-color:#ffffff47}
+.crumbs .dial:hover{background:#ffffff26}
+.crumbs .dial svg{width:16px}
+.lead h1{font-size:min(5.6vw,9.1svh,105px);letter-spacing:-.059em;margin:.3em 0 .32em -.04em;line-height:.99}
+.lead .dek,.danger{max-width:min(41.5vw,600px)}
+.lead .dek{font-size:clamp(18px,1.46vw,24px);line-height:1.4;font-weight:440;letter-spacing:-.02em}
+.danger{border-left:3px solid #ffae73;margin:26px 0 16px;padding:2px 0 3px 20px}
+.danger h2{font-size:clamp(19px,1.44vw,23px);color:#ffc190;letter-spacing:-.022em;margin-bottom:8px}
+.danger svg{width:1.08em;height:1.08em}
+.danger p{font-size:clamp(16px,1.22vw,19px);line-height:1.45;letter-spacing:-.012em;font-weight:440}
+.keylinks{gap:24px}
+.keylinks a{border-bottom:1px solid #85a19d;padding:7px 0;letter-spacing:-.016em;font-weight:650}
+.keylinks a:hover{border-color:white}
+.keylinks svg{width:1em;height:1em}
+.productline{margin-top:clamp(30px,5svh,80px);gap:18px 28px;flex-wrap:wrap}
+.productline b{display:block;font-size:18px;letter-spacing:-.025em}
+.productline>div:first-child small{color:#d5e2e0;font-size:14px}
+.productline .badge{border:1px solid #ffffff63;font-size:clamp(17px,1.36vw,23px)}
+.productline .boundary{width:100%;margin:0}
+.spread{display:grid;grid-template-columns:26% 1fr;gap:6%;align-items:start;max-width:1190px;padding:110px 0}
+.contents{position:sticky;top:130px}
+.contents .rule{height:3px;background:#d6dfdb;margin:20px 0 18px;max-width:230px}
+.rule:before{content:"";display:block;background:#218249;height:100%;width:var(--pos,20%);transition:width .35s}
+.contents a,.contents button{display:flex;width:fit-content;padding:10px 0;color:#516264;letter-spacing:-.02em;font-size:17px}
+.contents a:hover,.contents [aria-current]{color:#0b593c;font-weight:780}
+.contents button{font-size:15px;margin-top:22px;font-weight:650}
+.guide article{min-width:0;max-width:770px}
+.guide article section{padding:12px 0 60px;margin-bottom:48px;border-bottom:1px solid #1326232e;scroll-margin-top:30px}
+.guide article section:last-child{border:0;margin:0;padding-bottom:0}
+.guide :is(article,.also) .eyebrow{color:#156547}
+.guide :is(article,.also) h2{font-size:clamp(39px,3.9vw,62px);margin:20px 0 26px;letter-spacing:-.06em;line-height:1.04;text-wrap:pretty}
+.guide article p{font-weight:440;font-size:clamp(18px,1.42vw,22px);line-height:1.58;margin:0 0 18px;letter-spacing:-.012em;text-wrap:pretty}
+.guide article h3{font-size:clamp(25px,2.2vw,35px);margin:35px 0 12px;letter-spacing:-.04em;line-height:1.13}
+.guide article p.caution{font-weight:600;margin:30px 0 22px;padding:4px 0 4px 22px;border-left:3px solid #c3783e}
+.credit{width:fit-content;font-size:15px;color:#126345;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:3px}
+.credit svg{width:16px}
+figure{margin-top:34px;background:#092426;border-radius:26px;overflow:hidden;color:#fff}
+.hab{position:relative}
+.hab img{display:block;width:100%;height:auto}
+.hab button{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border:1px solid #ffffffaa;background:#0f2025da;border-radius:50%;color:white;font-size:18px;font-weight:730;transition:box-shadow .3s,background .3s}
+.hab button:hover,.hab button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 0 0 8px #ffffff5c}
+figcaption{padding:26px 34px 30px;gap:30px;align-items:flex-start;min-height:200px}
+figcaption>div{flex:1}
+figcaption .cycle{border-color:#ffffff75}
+figcaption .cycle:hover{background:#ffffff22}
+.guide article figcaption h3{margin:0 0 10px;font-size:25px}
+.guide article figcaption p{color:#d3e7e6;font-size:18px;margin:0}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:14px 0 22px}
+.lines label{font-size:17px;letter-spacing:-.03em;font-weight:700;min-width:0}
+textarea{display:block;resize:none;padding:13px;border:1px solid #193f3938;width:100%;margin-top:9px;border-radius:13px;font:450 16px/1.5 DM,Arial,sans-serif;color:var(--ink);min-height:90px}
+button:disabled{cursor:default;opacity:.55}
+.tools{gap:23px;flex-wrap:wrap}
+.tools button{font-weight:680;font-size:16px}
+.erase{color:#895338}
+.guide .memo p{font-size:15px;color:#475e5c;margin:17px 0 0}
+.refs a{display:grid;grid-template-columns:auto 1fr;font-size:20px;gap:5px 10px;border-bottom:1px solid #152b262d;padding:18px 0;letter-spacing:-.025em;font-weight:650}
+.refs small{grid-column:1/-1;font-size:16px;font-weight:450;color:#475e5c}
+.refs svg{width:17px}
+.refs a:hover{color:#0c6344}
+.logbook{background:#faebcf}
+.logbook>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:9vw 0}
+.copy h2{margin:.4em 0 .3em -.045em}
+.copy .pill{margin-top:26px}
+.sample{display:grid;place-items:center;isolation:isolate;--c:min(39vw,590px);--phone:min(20vw,300px)}
+.sample .orb{background:#f7bd61}
+.sample .phone{transform:rotate(-5deg)}
+.sample>*{grid-area:1/1}
+.also{padding:110px 0}
+.also ul{padding:0;list-style:none}
+.also li{border-top:1px solid #17313336;gap:24px}
+.also li a{flex:1;padding:30px 0;gap:22px}
+.also li a:hover span{text-decoration:underline}
+.also li small{width:18%;color:#446457;font-size:16px}
+.also li span{flex:1;font-size:clamp(20px,2vw,33px);letter-spacing:-.04em;font-weight:620;line-height:1.2}
+.also .next{width:fit-content}
+@media(min-width:801px) and (max-height:800px){
+ .lead{min-height:100svh;padding:calc(var(--bar) + 8px) 0 24px}
+ .lead h1{font-size:min(5.4vw,8.3svh);margin:.2em 0 .25em}
+ .lead .dek{font-size:18px}
+ .danger{margin:18px 0 12px}
+ .danger p{font-size:16px}
+ .productline{margin-top:28px;row-gap:12px}
+}
+@media(max-width:800px){
+ .lead{padding:calc(var(--bar) + 12px) 0 24px;justify-content:flex-start;min-height:0}
+ .lead .scene{bottom:auto;height:clamp(280px,86vw,425px);mask-image:linear-gradient(black 43%,transparent)}
+ .lead .portrait{object-position:80% 26%;mask-image:none;left:0}
+ .lead .scene:after{background:linear-gradient(90deg,#02151888,transparent 70%),linear-gradient(180deg,#01171ab0,transparent 34%,#0416191f 43%,#041619de 85%)}
+ .crumbs,.crumbs a{font-size:13px;gap:6px}
+ .crumbs{color:white;text-shadow:0 1px 5px #021515}
+ .crumbs .dial{background:#02151899;width:40px;height:40px;margin-left:auto}
+ .lead h1{margin:clamp(63px,20vw,118px) 0 17px;font-size:clamp(36px,10.35vw,65px);text-shadow:0 1px 16px #00111170}
+ .lead .dek,.danger{max-width:100%}
+ .lead .dek{font-size:16px}
+ .danger{margin:19px 0 10px;padding:0 0 1px 14px}
+ .danger h2{font-size:18px}
+ .danger p{font-size:15px}
+ .keylinks{gap:17px}
+ .keylinks a{font-size:14px;gap:5px}
+ .productline{margin-top:24px;gap:12px 22px}
+ .productline b{font-size:16px}
+ .productline .badge{font-size:min(4.88vw,21px);min-height:44px}
+ .productline .stores{flex-wrap:nowrap}
+ .spread{display:block;padding:38px 0 60px}
+ .contents{position:static;margin:0 0 46px;display:flex;gap:4px 15px;flex-wrap:wrap}
+ .contents .eyebrow,.contents .rule{width:100%}
+ .contents .rule{margin:10px 0;max-width:none}
+ .contents a{font-size:15px}
+ .contents button{margin:0}
+ .guide article section{padding-bottom:34px;margin-bottom:24px}
+ .guide :is(article,.also) h2{font-size:clamp(34px,8.6vw,48px);margin:16px 0 20px}
+ .guide article p{font-size:17px}
+ .hab button{width:42px;height:42px;font-size:16px}
+ figcaption{padding:20px 18px;gap:7px;min-height:220px}
+ .guide article figcaption p{font-size:16px}
+ .guide article figcaption h3{font-size:21px}
+ .lines{grid-template-columns:1fr}
+ .tools{gap:15px}
+ .tools button{font-size:15px}
+ .tools .pill{padding:0 15px}
+ .refs a{font-size:17px}
+ .logbook>.wrap{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:60px;padding:73px 0}
+ .sample{--phone:min(49vw,235px);--c:min(78vw,390px);align-self:center}
+ .also{padding:60px 0}
+ .also li{gap:7px}
+ .also li a{display:grid;grid-template-columns:1fr auto;gap:6px 10px}
+ .also li small{grid-column:1/-1;width:auto;font-size:14px}
+}
+@media(max-height:750px) and (max-width:800px){
+ .lead{padding:var(--bar) 0 12px}
+ .lead h1{margin:13vw 0 13px;font-size:9.6vw}
+ .lead .scene{height:min(73vw,290px)}
+ .productline{margin-top:16px;gap:9px}
+ .danger{margin:13px 0 7px}
+ .danger p{line-height:1.32}
+}
+@media(max-width:360px){
+ .keylinks a{font-size:13px;gap:2px}
+ .lead .dek,.danger p{font-size:14px}
+ .lead h1{margin:36px 0 11px}
+ .productline>div:first-child small{font-size:12px}
+ .productline .boundary{margin:0;font-size:11px}
+ .lead .scene{height:212px}
+}
+@media print{
+ header,footer,.skip,.lead,.contents,.guide article section:not(#checklist),.logbook,.also,.tools,.local,.toast{display:none!important}
+ .spread{display:block;padding:0;width:100%}
+ #checklist:before{content:"Bearded dragon | Daily log";font-size:18pt}
+ .lines{display:block}
+ .lines label{display:block;margin-bottom:18px;break-inside:avoid}
+ textarea{border:none;min-height:50px}
+}
+@media(max-width:800px){
+ .crumbs{padding:0 0 0 11px;background:linear-gradient(90deg,#06181bbe,#06181ba3,transparent 81%);border-radius:25px}
+ .lead .scene:after{background:linear-gradient(90deg,#02151882,transparent 76%),linear-gradient(180deg,#01171ac4,transparent 38%,#0416192e 44%,#041619e6 81%)}
+}
+@media(min-width:801px) and (max-width:980px){
+ .lead .dek,.danger{max-width:44vw}
+ .keylinks a{font-size:14px}
+ .keylinks{gap:14px}
+}
+@media(min-width:801px) and (min-height:801px) and (max-height:870px){
+ .lead{padding-top:calc(var(--bar) + 6px);padding-bottom:21px}
+ .lead h1{font-size:min(5.3vw,8.25svh)}
+ .productline{margin-top:30px;gap:14px 24px}
+}
+.lead .draftline{margin:0 0 18px}
+.lead h1{font-size:min(5vw,8svh,87px)}
+.credits{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin:22px 0 0;font-size:15px}
+.credits dt{color:#50615d}.credits dd{font-weight:720;margin:3px 0}
+.guide .productline small{display:block;font-size:13px}
+.guide .logbook .next{width:fit-content;margin-top:20px}
+@media(min-width:801px) and (max-width:1250px){
+ .guide .productline{gap:12px 20px}
+ .guide .productline .store .badge{font-size:17px}
+ .lead .draftline{font-size:12px}
+}
+@media(max-width:800px){
+ .lead .draftline{font-size:11px;gap:4px 6px;line-height:1.18;max-width:100%;margin-bottom:12px}
+ .lead .draftline>span+span:before{margin-right:5px}
+ .lead h1{margin:clamp(57px,18vw,115px) 0 12px;font-size:clamp(32px,9.85vw,56px)}
+ .guide .productline{margin-top:16px;gap:11px 18px}
+ .guide .productline small{font-size:12px}
+ .guide .danger{margin-top:14px}
+ .guide .keylinks a{font-size:13px}
+ .guide .productline .boundary{margin:0;width:100%}
+}
+@media(max-width:800px) and (max-height:740px){
+ .lead h1{margin:11vw 0 10px;font-size:8.9vw}
+ .lead .draftline{font-size:10.5px;margin-bottom:10px}
+ .guide .lead .dek{font-size:15px}
+ .guide .danger{margin:10px 0 5px}
+ .guide .danger p{font-size:14px}
+ .guide .productline{gap:8px 12px;margin-top:10px}
+}
+@media(max-width:355px){.guide .lead h1{margin:26px 0 8px}.lead .draftline{font-size:10px}.guide .keylinks{gap:10px}.guide .keylinks a{font-size:12px}.guide .productline small{font-size:11px}.guide .productline .badge{font-size:16px}}
+
+.guide .productline small{font-size:12px}
+.guide .productline small:last-child{font-size:11.5px}
+.guide .logbook .next{display:flex}
+@media(max-width:800px){
+ .lead .draftline{width:100%;font-size:11px}
+ .guide .lead .draftline>span:last-child:before{content:none}
+ .lead .draftline>span:last-child{flex-basis:100%}
+ .guide .productline small{font-size:12px}
+}
+@media(max-width:360px){
+ .guide .productline small{font-size:11px}
+ .guide .lead .draftline{font-size:10px}
+ .guide .danger h2{font-size:16px;margin:0 0 3px}
+ .guide .keylinks a{font-size:12px}
+}
+
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes settle{from{scale:1.035}to{scale:1}}
+ .hero .scene,.product,.cover-art{animation:settle 1s cubic-bezier(.15,.6,.25,1)}
+}
+.free{display:block;letter-spacing:-.033em}
+.free span{display:block;font-size:.88em;margin-top:3px}
+html[data-os=ios] .store.android,html[data-os=android] .store.ios{display:none}
+.badge{min-height:44px}
+body .badge.android{letter-spacing:-.015em}
+.android .badge svg{width:1.18em}
+.android .badge small{letter-spacing:0}
+html[data-os] .stores{gap:0}
+html[data-os] .bar .pill{min-height:41px}
+html[data-os] .store .qr,.qr-tip{display:none}
+@media(min-width:801px){html:not([data-os]) .qr-tip{display:block}}
+@media(max-width:800px){
+ .free{margin-top:14px;margin-bottom:10px;font-size:clamp(12.5px,3.48vw,17px)}
+ .free span{font-size:.93em;margin-top:2px}
+ html[data-os] .store .badge{font-size:min(5.4vw,22px);padding-inline:1em;min-width:175px}
+ .boundary{margin-top:10px;opacity:1}
+}
+@media(max-width:355px){
+ .free{font-size:12px}
+ .free span{font-size:11.5px}
+}
+@media(max-height:690px) and (max-width:800px){.free{margin-top:10px;margin-bottom:8px}.free span{margin:0}html[data-os] .store .badge{font-size:17px}}
+.draftline{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:13px;line-height:1.35;font-weight:520;letter-spacing:-.012em;color:#e2eeea}
+.draftline>span+span:before{content:"·";margin-right:10px}
+.preview-chat{padding:0;background:#fffdf8;color:var(--ink);border:0;width:min(470px,94vw);max-width:none;max-height:95svh;border-radius:26px;box-shadow:0 18px 60px #1214025c;overscroll-behavior:contain}
+.preview-chat::backdrop{background:#0b1e22ba;backdrop-filter:blur(9px)}
+body:has(.preview-chat[open]){overflow:hidden}
+.dialoghead{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:11px 20px;font-weight:700;letter-spacing:-.025em;position:sticky;top:0;background:#fffdf8}
+.preview-chat img{display:block;margin:auto;max-width:95%;width:auto;max-height:calc(88svh - 115px);border-radius:18px}
+.preview-chat p{font-size:14px;padding:14px 20px 19px;text-align:center}
+@media(max-width:500px){.preview-chat img{width:94%;max-height:none}.dialoghead{padding:8px 14px}}
+
+@media(max-width:800px){header{width:100vw}.bar{width:calc(100vw - var(--gutter) * 2)}html,body{overflow-x:clip}}
+
+.guide .review-status{border-top:1px solid #16362b2e;margin-top:1.4em;padding-top:1.3em;max-width:none;font-size:1rem;color:#41554d}.guide .logbook .pill{font-size:clamp(14px,1.22vw,19px);padding-inline:1.25em;max-width:100%}.guide .lead .draftline>span:last-child{flex-basis:auto}.guide .lead .draftline>span:last-child:before{content:'·'}@media(max-width:365px){.guide .logbook .pill{font-size:13px;padding-inline:.9em}}
+</style><link rel="stylesheet" href="/v2/portraits.css"><link rel="stylesheet" href="/v2/wild.css"><link rel="canonical" href="https://vetgpt.app/blog/bearded-dragon-daily-log/"><meta name="description" content="Record meals, behavior and enclosure readings for your bearded dragon with a printable daily log."><link rel="stylesheet" href="/v2/review.css"><meta property="og:title" content="A bearded dragon's daily log | VetGPT"><meta property="og:type" content="article"><meta property="og:url" content="https://vetgpt.app/blog/bearded-dragon-daily-log/"><meta property="og:image" content="https://vetgpt.app/og-image.png"><meta property="og:description" content="Record meals, behavior and enclosure readings for your bearded dragon with a printable daily log.">
+<script defer src="/v2/events.js"></script></head>
+<body class="guide" id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="/?pet=dragon" aria-label="VetGPT home"><img class="official" src="/v2/assets/8373625a82b1.webp" alt="">Vet<span>GPT</span><sup>TM</sup></a><nav id="menu" aria-label="Main"><a href="/?pet=dragon#tour" >How it works</a><a href="/keepers/" >Exotic pets</a><a href="/blog/" aria-current="page">Blog & guides</a><a href="/?pet=dragon#pricing" >Pricing</a></nav><a class="pill" href="/download/?pet=dragon&amp;topic=feeding&amp;utm_source=site&amp;utm_medium=guide&amp;utm_campaign=nav" data-placement="nav">Get the app <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="hamb" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></div></header>
+<script src="/v2/portraits.js"></script>
+<main id="main"><section class="hero lead">
+<div class="scene portrait-area" data-wild="guide"><div class="shot on" data-pet-name="dragon"><img alt="Golden bearded dragon in warm light" fetchpriority="high" src="/v2/dragon.webp"><video muted playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-file="dragon.mp4"></video></div></div><button type="button" class="film-control" hidden data-for="guide"><i aria-hidden="true"></i><span>Pause</span></button>
+<div class="wrap">
+ <div class="crumbs"><a href="/blog/"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-3 0-7 0-10 2v15"/></svg> Blog &amp; guides</a><span>/</span> Reptiles</div>
+ <h1>A bearded dragon's<br>daily log</h1>
+ <div class="draftline"><span>Care log</span><span>Updated <time datetime="2026-12-19">Dec 19, 2026</time></span></div>
+ <p class="dek">Record the time, what you offered, what your dragon ate and what you noticed in the enclosure. A short entry is enough.</p>
+ <aside class="danger"><h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-3 0-7 0-10 2v15"/></svg> A sample entry</h2><p>Monday, 9 am. Offered a bowl of greens. About half left at 10 am. Basking on the upper rock.</p></aside>
+ <div class="keylinks"><a href="#checklist">Make a log <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#enclosure">Explore the enclosure <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+</div>
+<div class="wrap productline"><div><b>Ask about your bearded dragon</b><small>AI pet health assistant</small><small>Ask your first question free. No account needed.</small></div><div class="stores"><a class="store ios" href="/download/?pet=dragon&amp;topic=feeding&amp;utm_source=site&amp;utm_medium=guide&amp;utm_campaign=hero" data-placement="hero" data-store="ios" aria-label="Download on the App Store"><span class="badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.05 12.54c-.03-3.03 2.48-4.5 2.59-4.57-1.42-2.07-3.62-2.36-4.4-2.39-1.85-.2-3.64 1.1-4.58 1.1-.96 0-2.4-1.08-3.97-1.05-2.02.03-3.92 1.2-4.95 3.01-2.13 3.7-.54 9.15 1.5 12.14 1.03 1.46 2.21 3.1 3.79 3.05 1.54-.06 2.12-.98 3.97-.98 1.83 0 2.37.98 3.97.94 1.64-.02 2.68-1.47 3.67-2.95a12.1 12.1 0 0 0 1.68-3.43c-.04-.02-3.24-1.24-3.27-4.87ZM14.03 3.63C14.86 2.6 15.42 1.2 15.27 0c-1.19.05-2.68.83-3.54 1.84-.76.88-1.44 2.32-1.26 3.48 1.34.1 2.7-.68 3.56-1.69Z"/></svg><span><small>Download on the</small>App Store</span></span></a><a class="store android" href="/download/?pet=dragon&amp;topic=feeding&amp;utm_source=site&amp;utm_medium=guide&amp;utm_campaign=hero" data-placement="hero" data-store="android" aria-label="Download for Android"><span class="badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 5.5 7.1 8.2A10.5 10.5 0 0 0 1 17.6h22A10.5 10.5 0 0 0 16.9 8.2L18.5 5.5a.72.72 0 1 0-1.22-.74L15.55 7.65a11 11 0 0 0-7.1 0L6.72 4.76a.72.72 0 1 0-1.22.74ZM6.2 13a1.08 1.08 0 1 0 2.16 0 1.08 1.08 0 1 0-2.16 0Zm9.45 0a1.08 1.08 0 1 0 2.16 0 1.08 1.08 0 1 0-2.16 0Z"/></svg><span><small>Download for</small>Android</span></span></a></div><div class="boundary"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.8 12l2 2.2 4.6-5"/></svg><span class="vetfull">Not a vet. AI guidance only. Your vet decides on medication and dosing.</span><span class="vetshort">Not a vet. Your vet decides on medication and dosing.</span></div></div>
+</section><div class="wrap spread">
+ <aside class="contents"><div class="eyebrow">In this guide</div><div class="rule"></div><a href="#causes">What to record</a><a href="#enclosure">Enclosure tour</a><a href="#checklist">Make a log</a><a href="#sources">Sources</a><a href="#related">More to read</a></aside>
+ <article>
+ <section id="causes">
+  <div class="eyebrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> What to record</div>
+  <h2>What was different today?</h2>
+  <p>Give each entry a date and a time. On a busy day, a photo of the dish before and after a meal can help you remember what was left.</p>
+  <h3>Keep observations separate from guesses</h3>
+  <p>If the greens are untouched, write that down. If someone else fed your dragon while you were out, leave a space for them to fill in. A missing entry and a missed meal mean different things.</p>
+  <h3>Make readings easy to compare</h3>
+  <p>Note where you placed the thermometer and whether you measured the air or a surface. Include the unit. Use the same spot the next time you take a reading.</p>
+  <p class="caution">This log is for observations. If you are worried about a change, contact a reptile vet. You can make the notes later.</p>
+ </section>
+ <section id="enclosure">
+  <div class="eyebrow">Interactive enclosure</div>
+  <h2>Where did you measure?</h2>
+  <p>Select a point in the illustration to see what you might record. A photo of your own setup can help you describe it at a visit.</p>
+  <figure><div class="hab"><img class="" alt="Illustrated enclosure with a basking rock, UVB lamp and shaded hide." loading=lazy src="/v2/assets/d94788066e1e.webp"><button type="button" style="left:18%;top:49%" data-pin="0" aria-label="Basking spot" aria-pressed="true">1</button><button type="button" style="left:45%;top:24%" data-pin="1" aria-label="UVB lamp" aria-pressed="false">2</button><button type="button" style="left:79%;top:62%" data-pin="2" aria-label="Cool end" aria-pressed="false">3</button></div>
+   <figcaption><div aria-live="polite"><div class="observation" ><h3>Basking spot</h3><p>The surface your dragon rests on can be a different temperature from the air above it. If you have a reading, note which one you measured and when.</p></div><div class="observation" hidden><h3>UVB lamp</h3><p>A photo of the lamp and its label can help your vet identify it. Include how long it has been in use and its distance from the basking spot, if known.</p></div><div class="observation" hidden><h3>Cool end</h3><p>The opposite end gives your dragon a cooler place to move to. If you have readings, compare the air temperatures at both ends and note the humidity.</p></div></div><button class="dial cycle" aria-label="Next point"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></figcaption>
+  </figure>
+ </section>
+ <section id="checklist"><div class="eyebrow">Daily log</div><h2>Make today's entry</h2>
+  <p>Fill in what you observed. Copy or print your entry before you leave.</p>
+  <div class="memo"><div class="lines"><label>Date and time<textarea rows="2" placeholder="Day and time of the observation" maxlength="800" spellcheck="false" autocomplete="off"></textarea></label><label>Food offered and eaten<textarea rows="2" placeholder="What, how much and what was left?" maxlength="800" spellcheck="false" autocomplete="off"></textarea></label><label>Behavior<textarea rows="2" placeholder="Activity, location, anything unusual" maxlength="800" spellcheck="false" autocomplete="off"></textarea></label><label>Enclosure readings<textarea rows="2" placeholder="Time, location, reading and unit" maxlength="800" spellcheck="false" autocomplete="off"></textarea></label></div>
+  <div class="tools"><button class="pill" id="copyNotes" disabled><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-5 11-1 .9a4.7 4.7 0 0 1-6.7-6.6L7 9.6a4.7 4.7 0 0 1 6.2-.4M14 4l1-.9a4.7 4.7 0 0 1 6.7 6.6L17 14.4a4.7 4.7 0 0 1-6.2.4"/></svg> Copy notes</button><button class="print">Print notes <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="erase" disabled>Clear</button></div>
+  <p class="local">Your notes stay on this page. Copy or print them before leaving. Nothing is sent to VetGPT.</p></div>
+ </section>
+ <section id="sources"><div class="eyebrow">Sources</div><h2>Further reading</h2>
+ <p>These sources explain what to look for at mealtime and where to measure temperatures in the enclosure.</p>
+ <div class="refs"><a href="https://healthtopics.vetmed.ucdavis.edu/health-topics/exotics/bearded-dragon-care" target="_blank" rel="noopener">UC Davis Veterinary Medicine <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><small>Checking temperatures at both ends of the enclosure</small></a><a href="https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/" target="_blank" rel="noopener">NC State Veterinary Hospital <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><small>How feeding changes as a dragon grows</small></a><a href="https://vcahospitals.com/know-your-pet/bearded-dragons-housing" target="_blank" rel="noopener">VCA Animal Hospitals <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><small>Housing, temperature and UVB lighting</small></a><a href="https://vcahospitals.com/know-your-pet/bearded-dragons-feeding" target="_blank" rel="noopener">VCA Animal Hospitals <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><small>Food and feeding habits</small></a></div>
+ <p class="review-status">These independent resources are provided for further reading. Their inclusion does not imply endorsement of VetGPT. This guide has not been reviewed by a veterinarian.</p>
+ </section>
+ </article></div>
+ <section class="logbook"><div class="wrap">
+ <div class="sample"><div class="orb"></div><button class="sample-open" aria-haspopup="dialog" type="button"><span class="phone"><span class="glass"><img class="display" loading="lazy" alt="Two recorded meals for a bearded dragon." src="/v2/ui/meals.webp"></span></span><span class="log-action">View app screen ↗</span></button></div>
+ <div class="copy"><div class="tag"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M9.1 3.7Q10.5 11.5 17 12.6Q18.7 13 17 13.6Q10.5 14.8 9.2 22.4Q8.7 24.2 8.2 22.4Q7 15 1 13.6Q-.8 13 1 12.6Q7 11.5 8.1 3.7Q8.6 2 9.1 3.7M19 0Q19.6 4.1 23.6 5Q24.4 5.4 23.6 5.7Q19.6 6.4 19 10.4Q18.6 11.5 18.1 10.4Q17.4 6.4 13.6 5.7Q12.6 5.4 13.6 5Q17.4 4.1 18.1 0Q18.6 -1 19 0"/></svg>AI pet health assistant</div><h2>What changed<br>at mealtime?</h2><p class="dek">Ask VetGPT what to watch for. Include what your dragon usually eats and what was left today. You choose which notes to share in the app.</p>
+ <a class="pill" href="/download/?pet=dragon&amp;topic=feeding&amp;utm_source=site&amp;utm_medium=guide&amp;utm_campaign=feeding" data-placement="feeding">Ask about your bearded dragon <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a class="next" href="/?pet=dragon">See the lizard example <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </div></div></section>
+ <section class="wrap also" id="related"><div class="eyebrow">Related articles</div><h2>More to read</h2><ul><li data-topic="Reptiles" data-tags="corn snake health guide"><a href="/blog/corn-snake-health-guide/" target="_blank" rel="noopener"><small>Reptiles</small><span>Tracking a corn snake&#x27;s meals and sheds</span><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="dial" data-copy="https://vetgpt.app/blog/corn-snake-health-guide/" title="Copy published link" aria-label="Copy published link for Tracking a corn snake&#x27;s meals and sheds"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-5 11-1 .9a4.7 4.7 0 0 1-6.7-6.6L7 9.6a4.7 4.7 0 0 1 6.2-.4M14 4l1-.9a4.7 4.7 0 0 1 6.7 6.6L17 14.4a4.7 4.7 0 0 1-6.2.4"/></svg></button></li><li data-topic="General care" data-tags="preparing for vet visit"><a href="/blog/preparing-for-vet-visit/" target="_blank" rel="noopener"><small>General care</small><span>What to bring to a vet appointment</span><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="dial" data-copy="https://vetgpt.app/blog/preparing-for-vet-visit/" title="Copy published link" aria-label="Copy published link for What to bring to a vet appointment"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-5 11-1 .9a4.7 4.7 0 0 1-6.7-6.6L7 9.6a4.7 4.7 0 0 1 6.2-.4M14 4l1-.9a4.7 4.7 0 0 1 6.7 6.6L17 14.4a4.7 4.7 0 0 1-6.2.4"/></svg></button></li><li data-topic="Other exotics" data-tags="exotic pet health tracker"><a href="/blog/exotic-pet-health-tracker/" target="_blank" rel="noopener"><small>Other exotics</small><span>What goes in an exotic pet&#x27;s health record?</span><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="dial" data-copy="https://vetgpt.app/blog/exotic-pet-health-tracker/" title="Copy published link" aria-label="Copy published link for What goes in an exotic pet&#x27;s health record?"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-5 11-1 .9a4.7 4.7 0 0 1-6.7-6.6L7 9.6a4.7 4.7 0 0 1 6.2-.4M14 4l1-.9a4.7 4.7 0 0 1 6.7 6.6L17 14.4a4.7 4.7 0 0 1-6.2.4"/></svg></button></li></ul><a href="/blog/" class="next">All guides and articles <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section></main><dialog class="preview-chat" aria-labelledby="view-title"><div class="dialoghead"><span id="view-title">Inside VetGPT</span><button class="dial" aria-label="Close app screen" autofocus><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><img alt=""><p></p></dialog>
+<footer><div class="wrap"><div class="foot-top"><a class="brand" href="/?pet=dragon" aria-label="VetGPT home"><img class="official" data-logo alt="">Vet<span>GPT</span><sup>TM</sup></a><nav aria-label="Footer"><a href="/?pet=dragon#tour" >How it works</a><a href="/keepers/" >Exotic pets</a><a href="/blog/" aria-current="page">Blog & guides</a><a href="/?pet=dragon#pricing" >Pricing</a></nav><a class="pill light" href="/download/?pet=dragon&amp;topic=feeding&amp;utm_source=site&amp;utm_medium=guide&amp;utm_campaign=footer" data-placement="footer">Get the app <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="legal"><span>VetGPT™ &nbsp; / &nbsp; AI pet health assistant</span><span>Not a vet. AI guidance only. Your vet decides on medication and dosing.</span></div><p class="portrait-credit">Animal portraits are AI-generated illustrations.</p></div></footer>
+<script>
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+const head=document.querySelector('header'), hamburger=document.querySelector('.hamb');
+function setMenu(open){
+ head.classList.toggle('open',open);
+ hamburger?.setAttribute('aria-expanded',String(open));
+ if(open)head.querySelector('nav a')?.focus({preventScroll:true});
+}
+hamburger?.addEventListener('click',()=>setMenu(!head.classList.contains('open')));
+document.addEventListener('click',e=>{if(!hamburger?.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('open')){setMenu(false);hamburger.focus()}});
+head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))setMenu(false)});
+matchMedia('(max-width:800px)').addEventListener('change',()=>setMenu(false));
+function pin(){head.classList.toggle('stuck',scrollY>48)}
+addEventListener('scroll',pin,{passive:true});pin();
+
+const tour=document.querySelector('.tour'), chapters=[...document.querySelectorAll('.step')], screens=[...document.querySelectorAll('.tour .display')], pano=document.querySelector('.pan'), sceneEl=document.querySelector('.scene'), clamp=n=>Math.max(0,Math.min(1,n));
+let queued=false;
+function frame(){
+ queued=false;
+ const v=innerHeight, small=innerWidth<=800;
+ if(tour){
+   const mark=small&&v>560?v*.78:v*.52;
+   let index=0;
+   chapters.forEach((ch,i)=>{if(ch.getBoundingClientRect().top<mark)index=i});
+   if(tour.dataset.current!==String(index)){
+     tour.dataset.current=index;
+     screens.forEach((screen,i)=>{screen.classList.toggle('other',index!==i);screen.setAttribute('aria-hidden',String(index!==i))});
+   }
+ }
+ if(pano){
+   const r=pano.getBoundingClientRect(), progress=quiet.matches?1:clamp((v-r.top)/(v*.62));
+   const textTop=pano.parentElement.querySelector('.wrap').getBoundingClientRect().top;
+   const crop=quiet.matches?0:1-clamp((v-r.top)/Math.max(1,Math.min(v*.62,textTop-r.top)));
+   pano.parentElement.style.clipPath=crop<.001?'none':'inset('+crop*6+'% '+crop*24+'% round '+crop*220+'px)';
+   pano.firstElementChild.style.transform='scale('+(1+crop*.19)+')';
+ }
+ if(sceneEl)sceneEl.style.transform=quiet.matches?'none':'scale('+(1+clamp(scrollY/v)*.095)+') translateY('+clamp(scrollY/v)*4+'%)';
+}
+function refresh(){if(!queued){queued=true;requestAnimationFrame(frame)}}
+frame();addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);quiet.addEventListener('change',refresh);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(!a||e.defaultPrevented||quiet.matches||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const url=new URL(a.href);
+ if(url.origin!==location.origin||!a.getAttribute('href').match(/^[a-z]+\.html/)||url.pathname===location.pathname)return;
+ if(!document.body.animate)return;
+ e.preventDefault();
+
+ const page=url.pathname.split('/').pop().split('.')[0];
+ const veil=document.createElement('div'),surface={blog:'#faf9f4',guide:'#142826',keepers:'#132b20',download:'#ddc6f3',index:'#ffcebb'};
+ veil.setAttribute('aria-hidden','true');veil.className='passage';
+ veil.style.background=url.hash?'#faf9f4':surface[page];
+ const mark=head.querySelector('.official').cloneNode(true);
+ veil.append(mark);document.body.append(veil);
+ const start=e.detail?e.clientX+'px '+e.clientY+'px':'50% 50%';
+ mark.animate([{opacity:0,transform:'scale(.5) rotate(-20deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:185,delay:90,fill:'both',easing:'ease-out'});
+ veil.animate([{clipPath:'circle(0% at '+start+')'},{clipPath:'circle(150% at '+start+')'}],{duration:295,fill:'both',easing:'cubic-bezier(.55,0,.3,1)'}).finished.then(()=>{location.assign(a.href)},()=>veil.remove());
+});
+addEventListener('pageshow',()=>{document.querySelectorAll('.passage').forEach(p=>p.remove());setMenu(false);pin();refresh()});
+
+let messageTimer;
+function tell(message,manual){
+ let el=document.querySelector('.toast');
+ if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}
+ clearTimeout(messageTimer);el.textContent=message;
+ if(manual){
+  const field=document.createElement('input');field.setAttribute('aria-label','Copy this link');field.readOnly=true;field.value=manual;el.append(field);
+  field.select();
+ }
+ messageTimer=setTimeout(()=>el.replaceChildren(),manual?16000:2800);
+}
+async function localCopy(text,confirm,manual){
+ try{await navigator.clipboard.writeText(text);tell(confirm)}
+ catch{
+   const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(area);
+   const before=document.activeElement;area.select();
+   let done=false;
+   try{done=document.execCommand('copy')}catch{}
+   area.remove();before?.focus({preventScroll:true});
+   if(done)tell(confirm);else tell('Select and copy the text.',manual||text)
+ }
+}
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>localCopy(b.dataset.copy,'Published article link copied'));
+
+
+const pins=[...document.querySelectorAll('[data-pin]')],observations=[...document.querySelectorAll('.observation')];
+let selected=0;
+function point(i){
+ selected=i;
+ pins.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));observations[j].hidden=i!==j});
+ if(!quiet.matches)observations[i].animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240});
+}
+pins.forEach((b,i)=>b.onclick=()=>point(i));
+document.querySelector('.cycle').onclick=()=>point((selected+1)%pins.length);
+const inputs=[...document.querySelectorAll('.memo textarea')], copy=document.querySelector('#copyNotes'),erase=document.querySelector('.erase');
+function updateNotes(){
+ copy.disabled=erase.disabled=!inputs.some(f=>f.value.trim());
+ inputs.forEach(f=>{f.style.height='auto';f.style.height=f.scrollHeight+4+'px'});
+}
+inputs.forEach(f=>f.addEventListener('input',updateNotes));
+addEventListener('pageshow',updateNotes);
+copy.onclick=()=>{
+ const lines=inputs.filter(f=>f.value.trim()).map(f=>f.closest('label').firstChild.textContent+'\n'+f.value.trim());
+ localCopy(['Bearded dragon | Daily log',...lines].join('\n\n'),'Daily log copied');
+};
+erase.onclick=()=>{
+ if(confirm('Clear the notes on this page?')){inputs.forEach(f=>f.value='');updateNotes();inputs[0].focus()}
+};
+document.querySelector('.print').onclick=()=>window.print();
+const chaptersList=[...document.querySelectorAll('.contents a')], rail=document.querySelector('.rule');
+function follow(){
+ let on=0;
+ chaptersList.forEach((link,i)=>{if(document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.4)on=i});
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-5)on=chaptersList.length-1;
+ chaptersList.forEach((link,i)=>i===on?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+ rail.style.setProperty('--pos',((on+1)/chaptersList.length)*100+'%')
+}
+follow();addEventListener('scroll',follow,{passive:true});
+
+document.querySelector('[data-logo]').src=head.querySelector('.official').src;
+</script><script src="/v2/wild.js"></script><script src="/v2/site.js"></script></body></html>
