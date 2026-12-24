@@ -61,7 +61,7 @@ TESTIMONIALS = '''<section class="people" aria-labelledby="people-h"><div class=
 ATTR = re.compile(r'\b(src|href|poster|data-src|data-load|data-clip)="([^"]*)"')
 
 
-PHONE_HERO = '<style id="phone-hero">@media(max-width:800px){.hero.home{min-height:calc(100svh + 40px)!important}.hero.home .proof{background:rgba(255,253,248,.84)!important;-webkit-backdrop-filter:blur(9px) saturate(1.25)!important;backdrop-filter:blur(9px) saturate(1.25)!important}}</style>'
+PHONE_HERO = '<style id="phone-hero">@media(max-width:800px){.hero.home{min-height:calc(100svh + 40px)!important}.hero.home .proof{background:rgba(255,253,248,.48)!important;-webkit-backdrop-filter:blur(4px) saturate(1.15)!important;backdrop-filter:blur(4px) saturate(1.15)!important}}</style>'
 
 def fix_attr(m):
     name, val = m.group(1), m.group(2)
