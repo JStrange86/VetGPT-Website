@@ -4,32 +4,33 @@
    One accent: green. Dark by default, warm ground, never flat black. */
 
 :root{
-  color-scheme:dark;
-  /* ground + surfaces (warm) */
-  --ink:#1b1510;--ink2:#221a13;--bg:#1b1510;--bg2:#241c15;--surface:#231c16;--surface2:#2d251e;
+  color-scheme:light;
+  /* ground + surfaces (paper) */
+  --ink:#faf9f4;--ink2:#faf9f4;--bg:#faf9f4;--bg2:#f1efe6;--surface:#ffffff;--surface2:#f1efe6;
   /* text */
-  --fg:#ffffff;--fg2:#c6bfb7;--muted:#8a8178;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
-  /* the one accent, plus the warm provenance tone */
-  --green:#1DB954;--green2:#1ed760;--on-green:#06240f;--warm:#dcb37c;--amber:#f5b942;--red:#ef4444;
+  --fg:#101d24;--fg2:#34424a;--muted:#5f6c73;--line:rgba(16,29,36,.12);--line2:rgba(16,29,36,.26);
+  /* accent: leaf green for fills, a darker green wherever green is text on paper */
+  --leaf:#1db954;--green:#0e7436;--green2:#0a5a29;--on-green:#ffffff;--warm:#a8641c;--amber:#b7791f;--red:#c62828;
+  --chrome:#101d24;
   /* type */
-  --display:"Fraunces",Georgia,"Times New Roman",serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:"DM",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"DM",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* layout */
   --gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
-  --max-w:1200px;--header-h:64px;--ease:cubic-bezier(.2,.7,.2,1);
-  /* legacy aliases: the inner pages' own CSS reads these names, so redefining them
-     here recolors their bodies without editing every page */
+  --max-w:1200px;--header-h:72px;--ease:cubic-bezier(.2,.7,.2,1);
+  /* legacy aliases: the inner pages' own CSS reads these names */
   --bg-primary:var(--bg);--bg-elevated:var(--bg2);--bg-secondary:var(--bg2);
   --navy:var(--bg);--navy-mid:var(--surface);--navy-light:var(--surface2);
-  --bg-card:rgba(255,255,255,.04);--bg-card-hover:rgba(255,255,255,.07);
+  --bg-card:#ffffff;--bg-card-hover:#ffffff;
   --border:var(--line);--border-color:var(--line);--border-hover:var(--line2);
   --text:var(--fg);--text-primary:var(--fg);--white:var(--fg);
   --text-secondary:var(--fg2);--sub:var(--fg2);--text-muted:var(--muted);--dim:var(--muted);
   --accent-green:var(--green);--accent-emerald:var(--green2);--link-color:var(--green);
-  --green-glow:rgba(29,185,84,.22);
+  --green-glow:rgba(29,185,84,.18);
   --font-display:var(--display);--font-body:var(--body);--font-mono:var(--mono);
 }
+@font-face{font-family:DM;src:url(/v2/assets/9fea608a947e.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -39,7 +40,7 @@ body{
   background:var(--ink) linear-gradient(180deg,var(--ink2) 0,var(--ink) 720px) no-repeat;
   -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
-h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1.08;font-optical-sizing:auto;text-wrap:balance;color:var(--fg)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;font-optical-sizing:auto;text-wrap:balance;color:var(--fg)}
 /* the species/legal templates hardcode 'Outfit' on ".hero h1"-style selectors (0,1,1); this
    matches that specificity and loads later, so Fraunces wins there too */
 [class] h1,[class] h2,[class] h3,h1[class],h2[class],h3[class]{font-family:var(--display)}
@@ -48,7 +49,7 @@ img,video{max-width:100%}
 a{color:var(--green)}
 a:hover{color:var(--green2)}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
-::selection{background:rgba(29,185,84,.35);color:#fff}
+::selection{background:rgba(29,185,84,.3);color:#101d24}
 .mono,time,.site-date{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* a few consistent hooks the inner pages already use for dates and provenance */
@@ -75,7 +76,7 @@ a:hover{color:var(--green2)}
 }
 .btn:hover,.btn-primary:hover,.site-cta:hover,.cta-btn:hover,.article-body a.cta-btn:hover,.nav-cta:hover{background:var(--green2);color:var(--on-green);transform:translateY(-1px);box-shadow:0 8px 24px rgba(29,185,84,.18)}
 .btn-ghost,.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line2)}
-.btn-ghost:hover,.btn.ghost:hover{background:rgba(255,255,255,.05);color:var(--fg);border-color:var(--fg2);box-shadow:none}
+.btn-ghost:hover,.btn.ghost:hover{background:rgba(16,29,36,.05);color:var(--fg);border-color:var(--fg2);box-shadow:none}
 
 /* ---------- header ---------- */
 .site-header{
@@ -84,7 +85,7 @@ a:hover{color:var(--green2)}
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-@supports not (background:color-mix(in srgb,#000 50%,transparent)){.site-header{background:rgba(27,21,16,.9)}}
+
 .site-header-in{max-width:var(--max-w);margin:0 auto;height:100%;display:flex;align-items:center;gap:16px;padding:0 var(--gr) 0 var(--gl)}
 .site-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--fg);font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .site-brand:hover{color:var(--fg)}
@@ -124,7 +125,7 @@ a:hover{color:var(--green2)}
 }
 
 /* ---------- footer ---------- */
-.site-footer{margin-top:clamp(56px,8vw,112px);border-top:1px solid var(--line);background:#161210;color:var(--fg2);font-size:14px;line-height:1.5}
+.site-footer{margin-top:clamp(56px,8vw,112px);border-top:0;background:var(--chrome);color:var(--fg2);font-size:14px;line-height:1.5}
 .site-footer-in{max-width:var(--max-w);margin:0 auto;padding:56px var(--gr) 36px var(--gl)}
 .site-footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:36px 32px}
 .site-footer-brand .site-brand{margin:0 0 14px;font-size:22px}
@@ -167,7 +168,7 @@ a:hover{color:var(--green2)}
 .prose li::marker{color:var(--warm)}
 .prose blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--green);color:var(--fg);font-family:var(--display);font-size:1.15em;line-height:1.45}
 .prose blockquote p{margin:0}
-.prose code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.06);padding:.1em .4em;border-radius:6px;color:var(--fg)}
+.prose code{font-family:var(--mono);font-size:.9em;background:rgba(16,29,36,.06);padding:.1em .4em;border-radius:6px;color:var(--fg)}
 .prose pre{margin:0 0 1.35em;padding:16px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.9em;line-height:1.5}
 .prose pre code{background:transparent;padding:0}
 .prose table{width:100%;border-collapse:collapse;margin:1.6em 0;font-size:.95em}
@@ -189,8 +190,7 @@ a:hover{color:var(--green2)}
 /* ---------- cta box (the blog posts' download box) ---------- */
 .cta-box{
   position:relative;margin:48px 0;padding:36px 28px;text-align:center;border-radius:20px;
-  background:linear-gradient(135deg,rgba(29,185,84,.10),rgba(220,179,124,.07));
-  border:1px solid rgba(29,185,84,.25);
+  background:#132b20;border:0;color:#fff;
 }
 .cta-box h3,.cta-box h2{font-family:var(--display);font-weight:500;font-size:1.5rem;margin:0 0 10px;color:var(--fg)}
 .cta-box p{color:var(--fg2);margin:0 0 22px;font-size:1rem}
@@ -211,3 +211,32 @@ a:hover{color:var(--green2)}
   .site-header,.site-footer{display:none}
   body{background:#fff;color:#000}
 }
+
+/* ---------- new look (Dec 2026): dark chrome on paper pages ---------- */
+.site-header,.site-footer{--fg:#ffffff;--fg2:rgba(255,255,255,.78);--muted:rgba(255,255,255,.6);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.24);--green:#1db954;--green2:#1ed760;--ink:#101d24;color:var(--fg)}
+.site-header{background:var(--chrome);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+.site-brand{font-weight:700;font-size:24px;letter-spacing:-.03em}
+.site-brand img{width:34px;height:34px;border-radius:9px}
+.site-brand sup{font-size:.36em;color:var(--fg);opacity:.8}
+.site-nav a{font-weight:600;color:var(--fg)}
+.site-nav a[aria-current="page"]{background:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.site-header .site-cta{background:#fff;color:#101d24;font-weight:700}
+.site-header .site-cta:hover{background:#eafff1;color:#101d24;box-shadow:none}
+.site-header .site-cta::after{content:"\2197";margin-left:6px;font-weight:500}
+.site-footer-honest{font-weight:600}
+.site-footer-title,.article-meta,.last-updated,.breadcrumb,.article-tag,.related-tag,.footer-copy,.site-eyebrow{letter-spacing:.08em}
+.cta-box h3,.cta-box h2{color:#fff;font-weight:600}
+.cta-box p{color:rgba(255,255,255,.82)}
+.cta-box .cta-btn{background:#fff;color:#101d24}
+.cta-box .cta-btn:hover{background:#eafff1;color:#101d24}
+.prose blockquote,.prose .intro,.prose .lede{font-weight:500}
+/* coloured labels that were tuned for the old dark ground */
+div.tag,main th,.prose th{color:var(--fg)!important}
+/* download page buttons: ink pills like the new home page, white text */
+.btn-appstore,.btn-appstore:hover{background:#101d24!important;color:#fff!important;border-radius:18px}
+.btn-appstore svg,.btn-appstore .btn-appstore-text,.btn-appstore .btn-appstore-text *{color:#fff!important;fill:currentColor}
+.btn-appstore .free-badge{background:#1db954!important;color:#06240f!important}
+.btn-appstore.secondary,.btn-appstore.secondary:hover{background:transparent!important;color:var(--green)!important}
+/* landing page closing box */
+.cta-section .cta-box{margin-left:auto;margin-right:auto}
+.cta-box .hero-note{color:rgba(255,255,255,.7)}

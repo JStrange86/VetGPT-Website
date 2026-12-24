@@ -171,36 +171,32 @@
     
     </style>
     <!-- facelift:head -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..72,500;9..72,700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="/site.css">
     <style id="facelift-override">.article-wrap{padding-top:40px}</style>
     <!-- /facelift:head -->
+<script defer src="/v2/events.js"></script>
 </head>
 <body>
     <!-- partial:header -->
 <header class="site-header" id="site-header" role="banner">
   <div class="site-header-in">
     <a href="/" class="site-brand" aria-label="VetGPT home">
-      <img src="/logo-nav.png" alt="" width="30" height="30">
-      <span class="site-wordmark">Vet<span class="g">GPT</span><sup>&trade;</sup></span>
+      <img src="/v2/assets/8373625a82b1.webp" alt="" width="34" height="34">
+      <span class="site-wordmark">Vet<span class="g">GPT</span><sup>TM</sup></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/#how">How it works</a></li>
-        <li><a href="/reptile-health-tracker/">Reptiles</a></li>
-        <li><a href="/exotic-pet-care/">Exotics</a></li>
-        <li><a href="/aquarium-fish-health/">Aquarium</a></li>
-        <li><a href="/keepers/">Keepers</a></li>
-        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/#tour">How it works</a></li>
+        <li><a href="/keepers/">Exotic pets</a></li>
+        <li><a href="/blog/">Blog &amp; guides</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
       </ul>
     </nav>
-    <a href="/download/" class="site-cta">Get the app</a>
+    <a href="/download/?utm_source=site&amp;utm_medium=inner&amp;utm_campaign=nav" class="site-cta" data-placement="nav">Get the app</a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
-<script>(function(){var h=document.getElementById('site-header');if(!h)return;var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'/');if(p.charAt(p.length-1)!=='/'){p+='/';}var links=h.querySelectorAll('.site-nav a[href]');for(var i=0;i<links.length;i++){var a=links[i],u=a.getAttribute('href');if(u.indexOf('#')>-1){continue;}if(u.charAt(u.length-1)!=='/'){u+='/';}if(p===u||(u!=='/'&&p.indexOf(u)===0)){a.setAttribute('aria-current','page');}}var b=h.querySelector('.site-menu-btn');if(!b){return;}b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}});})();</script>
+<script>(function(){var h=document.getElementById('site-header');if(!h)return;var p=location.pathname;if(/^\/blog\//.test(p)){var a=h.querySelector('a[href="/blog/"]');if(a)a.setAttribute('aria-current','page');}var b=h.querySelector('.site-menu-btn');if(b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');});})();</script>
 <!-- /partial:header -->
     <main>
         <div class="article-wrap">
@@ -298,10 +294,10 @@
     <div class="site-footer-grid">
       <div class="site-footer-brand">
         <a href="/" class="site-brand" aria-label="VetGPT home">
-          <img src="/logo-nav.png" alt="" width="30" height="30">
-          <span class="site-wordmark">Vet<span class="g">GPT</span><sup>&trade;</sup></span>
+          <img src="/v2/assets/8373625a82b1.webp" alt="" width="34" height="34">
+          <span class="site-wordmark">Vet<span class="g">GPT</span><sup>TM</sup></span>
         </a>
-        <p>An AI pet health assistant for every animal in the house. Ask anything. Keep everything. Hand it to your vet.</p>
+        <p>AI pet health assistant for all animals. Ask what to do next, and keep every weight, medication and vet visit in one place.</p>
       </div>
       <nav aria-label="Product">
         <p class="site-footer-title">Product</p>
@@ -310,8 +306,8 @@
           <li><a href="/reptile-health-tracker/">Reptiles</a></li>
           <li><a href="/exotic-pet-care/">Exotics</a></li>
           <li><a href="/aquarium-fish-health/">Aquarium</a></li>
-          <li><a href="/keepers/">Keepers</a></li>
-          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/keepers/">Exotic pets</a></li>
+          <li><a href="/blog/">Blog &amp; guides</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
@@ -356,8 +352,8 @@
     </nav>
     <div class="site-footer-legal">
       <div>
-        <p class="site-footer-honest">Not a vet. Never a dose. Never replaces yours.</p>
-        <p class="site-footer-note">General guidance from an AI, not an examination. Not a veterinary service. Animals shown are illustrative, not anyone's pets.</p>
+        <p class="site-footer-honest">Not a vet. AI guidance only. Your vet decides on medication and dosing.</p>
+        <p class="site-footer-note">General guidance from an AI, not an examination. Not a veterinary service.</p>
       </div>
       <p class="site-footer-copy">&copy; <span id="site-year">2026</span> VetGPT&trade;</p>
     </div>
