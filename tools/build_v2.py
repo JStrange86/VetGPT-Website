@@ -61,6 +61,8 @@ TESTIMONIALS = '''<section class="people" aria-labelledby="people-h"><div class=
 ATTR = re.compile(r'\b(src|href|poster|data-src|data-load|data-clip)="([^"]*)"')
 
 
+PHONE_HERO = '<style id="phone-hero">@media(max-width:800px){.hero.home{min-height:calc(100svh + 40px)!important}.hero.home .proof{background:rgba(255,253,248,.72)!important;-webkit-backdrop-filter:blur(9px) saturate(1.25)!important;backdrop-filter:blur(9px) saturate(1.25)!important}}</style>'
+
 def fix_attr(m):
     name, val = m.group(1), m.group(2)
     if not val or re.match(r'^(https?:|/|#|data:|mailto:|tel:)', val):
@@ -120,6 +122,8 @@ def build_page(name, out, meta_from, url):
     if name == 'index.html':
         s, n = re.subn(r'<!-- testimonial-band[^>]*-->', TESTIMONIALS, s, count=1)
         assert n == 1, 'testimonial slot missing'
+        # phones only (Josh, Dec 23): example card see-through and 40px lower so the animal shows
+        s = s.replace('</head>', PHONE_HERO + '</head>', 1)
     assert 'gtag(' in s and '/v2/events.js' in s
     p = ROOT / out
     p.parent.mkdir(parents=True, exist_ok=True)
