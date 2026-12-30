@@ -212,10 +212,29 @@
     }
     function fdate(d) {
       if (!d) return '';
-      var dt = new Date(d);
-      if (isNaN(dt)) { var p = String(d).split('-'); if (p.length === 3) dt = new Date(+p[0], +p[1]-1, +p[2]); }
-      if (isNaN(dt)) return esc(d);
+      // "2026-01-01" is a calendar day, not midnight UTC (which is the day before in the US)
+      var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+      var dt = p ? new Date(+p[1], +p[2] - 1, +p[3]) : new Date(d);
+      if (isNaN(dt) || (p && dt.getDate() !== +p[3])) return esc(d);
       return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function today() {
+      var n = new Date();
+      return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    }
+    var EXEMPT_REASONS = { medical: 'Medical Condition', allergy: 'Allergy/Adverse Reaction', age: 'Age-Related', vet_advised: 'Vet Advised', owner_choice: 'Owner Choice' };
+    /* What a vaccine row says. The server words it (status_text, is_overdue, exemption_text); older output is worked out here. */
+    function vaccineDates(v) {
+      if (v.exemption_text || v.is_exempt === true) {
+        var why = v.exemption_reason;
+        return esc(v.exemption_text || 'Not vaccinated, exempt. Reason: ' + (Object.prototype.hasOwnProperty.call(EXEMPT_REASONS, why) ? EXEMPT_REASONS[why] : why || 'not recorded'));
+      }
+      var given = v.date_administered ? 'given ' + fdate(v.date_administered) : 'date given not recorded';
+      if (!v.next_due_date) return given;
+      var due = String(v.next_due_date).slice(0, 10);
+      var overdue = typeof v.is_overdue === 'boolean' ? v.is_overdue : due < today();
+      var dueToday = v.status_text ? v.status_text === 'Due today' : due === today();
+      return given + ' · <span class="' + (overdue ? 'due-over' : 'due-ok') + '">due ' + fdate(v.next_due_date) + (overdue ? ' (OVERDUE)' : dueToday ? ' (today)' : '') + '</span>';
     }
     function scoreColor(n) { return n >= 80 ? '#1DB954' : n >= 60 ? '#f59e0b' : '#ef4444'; }
     function section(title, icon, countTxt, bodyHtml, extraClass) {
@@ -265,7 +284,7 @@
         '<div class="crit-block"><h4>KNOWN ALLERGIES</h4><div class="pill-row">' +
           (allergies.length ? allergies.map(function(a){ return '<span class="pill red">' + esc(a) + '</span>'; }).join('') : '<span class="pill none">None recorded</span>') +
         '</div></div>' +
-        '<div class="crit-block"><h4>CHRONIC CONDITIONS</h4><div class="pill-row">' +
+        '<div class="crit-block"><h4>CONDITIONS</h4><div class="pill-row">' +
           (conditions.length ? conditions.map(function(c){ return '<span class="pill amber">' + esc(c) + '</span>'; }).join('') : '<span class="pill none">None recorded</span>') +
         '</div></div></div>';
       if (meds.length) {
@@ -327,10 +346,8 @@
       if (data.vaccines !== undefined) {
         var vx = data.vaccines || [];
         var vb = vx.length ? vx.map(function(v) {
-          var overdue = v.next_due_date && new Date(v.next_due_date) < new Date();
           return '<div class="vax"><div class="nm">' + esc(v.vaccine_name) + '</div>' +
-            '<div class="dates">given ' + fdate(v.date_administered) +
-            (v.next_due_date ? ' · <span class="' + (overdue ? 'due-over' : 'due-ok') + '">due ' + fdate(v.next_due_date) + (overdue ? ' (OVERDUE)' : '') + '</span>' : '') +
+            '<div class="dates">' + vaccineDates(v) +
             '</div></div>';
         }).join('') : '<div class="empty">No vaccination records</div>';
         html += section('Vaccination Records', '💉', vx.length, vb);
