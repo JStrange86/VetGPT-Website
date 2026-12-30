@@ -254,14 +254,13 @@
     </div>
 
     <script>
-        // Download page: device-aware AUTO-REDIRECT + paid/UTM attribution (updated Jun 27, 2026).
+        // Device-aware store routing and campaign attribution.
         // - Mobile visitors are bounced straight to their store; the buttons stay rendered as a
         //   manual fallback (redirect blocked / store app intercepts / user comes back). Desktop
         //   or unknown UA sees both full-size buttons (can't install on desktop anyway).
-        // - Propagate incoming UTM params into the Google Play install referrer (Play Console
-        //   attribution). Apple ignores URL referrers (ASA-API only) so the iOS link stays clean.
-        // - Fire a labeled GA4 store_click event (store: ios|android) via sendBeacon BEFORE the
-        //   redirect, so attribution survives the navigation. Append ?noredirect=1 to disable (QA).
+        // - Preserve the Play install referrer and Apple campaign link on both paths.
+        // - store_click is a manual tap. store_redirect_attempt means we attempted navigation.
+        //   Neither event confirms an install. Use ?noredirect=1 for QA without either event.
         (function () {
             var params = new URLSearchParams(window.location.search);
             // S8 (Nov 1 2026): ref= (from /r/CODE and /join/CODE) rides into the Play install referrer with the UTMs,
@@ -316,20 +315,28 @@
                 }
             }
 
-            function fireStoreClick(store) {
+            var noRedirect = params.get('noredirect') === '1';
+            var isQA = noRedirect || (params.get('utm_source') || '').toLowerCase() === 'qa_test';
+
+            function fireStoreEvent(eventName, store) {
+                if (isQA) return;
                 try {
-                    gtag('event', 'store_click', {
+                    gtag('event', eventName, {
                         store: store,
                         utm_source: params.get('utm_source') || '',
                         utm_campaign: params.get('utm_campaign') || '',
-                        // sendBeacon survives the immediate app-switch when iOS opens the App Store,
-                        // so iOS taps aren't lost when Safari unloads before the event flushes.
                         transport_type: 'beacon'
                     });
                 } catch (e) {}
             }
-            if (iosBtn) iosBtn.addEventListener('click', function () { fireStoreClick('ios'); });
-            if (androidBtn) androidBtn.addEventListener('click', function () { fireStoreClick('android'); });
+            function trackStoreButton(button, store) {
+                if (!button) return;
+                button.addEventListener('click', function (event) {
+                    if (event.isTrusted) fireStoreEvent('store_click', store);
+                });
+            }
+            trackStoreButton(iosBtn, 'ios');
+            trackStoreButton(androidBtn, 'android');
 
             // Device-aware auto-redirect. The matching store stays as the primary (manual
             // fallback) button; the other collapses to a quiet link.
@@ -341,17 +348,18 @@
             var ua = navigator.userAgent || '';
             var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
             var isAndroid = /android/i.test(ua);
-            var noRedirect = params.get('noredirect') === '1';
 
             function autoRedirect(primaryBtn, otherBtn, store, otherLabel) {
                 if (!primaryBtn) return;
                 makeSecondary(otherBtn, otherLabel);
                 var tagline = document.querySelector('.app-tagline');
                 if (tagline) tagline.textContent = 'Opening ' + (store === 'ios' ? 'the App Store' : 'Google Play') + '…';
-                fireStoreClick(store); // attribution first — sendBeacon survives the navigation
                 if (!noRedirect) {
                     var url = primaryBtn.getAttribute('href'); // android href already has the referrer applied above
-                    setTimeout(function () { window.location.href = url; }, 100);
+                    setTimeout(function () {
+                        fireStoreEvent('store_redirect_attempt', store);
+                        window.location.href = url;
+                    }, 100);
                 }
             }
 
